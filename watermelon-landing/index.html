@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halve sparkling watermelon</title>
+<meta name="claude:search" content="A scroll-driven landing page for a sparkling watermelon drink called Halve. As you scroll, a 3D watermelon splits open around a green and copper can, juice ribbons sweep past, the camera moves to the top of the can and the tab cracks open to show pink liquid. Below is a shop section to pick a 4, 12 or 24 can pack, a slide-in bag and a checkout popup with an order summary and delivery form. Similar to a premium beverage product launch site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2 9h20a10 10 0 0 1-20 0z%22 fill=%22%23bf2440%22/%3E%3Cpath d=%22M2 9h20%22 stroke=%22%230f4a38%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8e7e3;--ink:#17221d;--mut:#5d6560;--red:#bf2440;--green:#0f4a38;--line:rgba(23,34,29,.12);--card:#f3f2ee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Didot,"Times New Roman",serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--red);display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.eyebrow{font-size:13px;color:var(--mut);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#0a3a2c}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;border:0;background:none;padding:0 6px}
+.link:hover{text-decoration:underline}
+
+/* header */
+#hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center;pointer-events:none;padding:14px 16px}
+#hd .bar{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,2.4vw,28px);padding:6px 6px 6px 18px;border-radius:999px;background:rgba(243,242,238,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.18em;font-size:13px;text-decoration:none}
+.logo svg{width:22px;height:22px}
+#hd nav{display:flex;gap:clamp(8px,2vw,24px)}
+#hd nav button{background:none;border:0;padding:10px 2px;font-size:14px;font-weight:500;color:var(--mut)}
+#hd nav button:hover,#hd nav button.on{color:var(--ink)}
+#bagBtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
+#bagBtn svg{width:20px;height:20px}
+#bagBtn b{position:absolute;top:5px;right:3px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;transform:scale(0);transition:transform .25s}
+#bagBtn b.on{transform:scale(1)}
+#hd .btn{min-height:40px;padding:0 20px}
+
+/* story */
+#story{height:640vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{position:absolute;left:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:min(390px,34vw);opacity:0;visibility:hidden;transition:opacity .45s,transform .45s,visibility .45s}
+.panel.on{opacity:1;visibility:visible}
+.panel h1{font-size:clamp(40px,4.6vw,68px)}
+.panel h2{font-size:clamp(36px,3.8vw,56px)}
+.panel p{color:var(--mut);margin:18px 0 0;max-width:34ch}
+.panel .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
+#t0{transform:translateY(-46%)}
+#t1{left:50%;top:auto;bottom:clamp(22px,5vh,48px);transform:translateX(-50%);width:min(680px,90vw);text-align:center}
+#t1 .eyebrow{margin-bottom:6px}
+#t1 h3{font-size:clamp(20px,2vw,28px);font-style:italic}
+.stats{display:flex;gap:28px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.stats b{display:block;font:500 34px/1 "Playfair Display",serif}
+.stats span{font-size:13px;color:var(--mut)}
+#hint{position:absolute;left:clamp(20px,4vw,64px);bottom:24px;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:10px;transition:opacity .4s}
+#hint i{width:1px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#load{position:absolute;right:clamp(20px,4vw,64px);bottom:24px;font-size:13px;color:var(--mut);transition:opacity .5s}
+#load.done{opacity:0}
+#fallback{display:none;position:absolute;inset:0;place-items:center;color:var(--mut);padding:24px;text-align:center}
+
+/* shop */
+#shop{padding:clamp(80px,12vh,140px) 16px 90px}
+.wrap{max-width:1080px;margin:0 auto}
+.shopgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.shopimg{aspect-ratio:3/4;display:grid;place-items:center}
+.shopimg img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#shop h2{font-size:clamp(38px,4.4vw,58px)}
+#shop h2 em{display:inline}
+#shop .lead{color:var(--mut);max-width:44ch;margin:16px 0 30px}
+.prod{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.prod h3{font-size:24px}
+.prod span{font-size:13px;color:var(--mut)}
+.packs{list-style:none;margin:0;padding:0}
+.packs li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.packs .n{font:500 38px/1 "Playfair Display",serif}
+.packs .n small{display:block;font:500 12px Manrope,sans-serif;color:var(--mut);margin-top:4px}
+.packs .pr b{font-size:17px}
+.packs .pr span{display:block;font-size:13px;color:var(--mut)}
+.packs .pr em{font-style:normal;color:var(--red);font-weight:600;margin-left:6px;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:56px 16px 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
+.fgrid h4{font-size:13px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.fgrid p{color:var(--mut);font-size:15px;max-width:34ch;margin:14px 0 0}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+
+/* bag drawer */
+#scrim{position:fixed;inset:0;z-index:30;background:rgba(18,28,23,.32);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#bag{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(420px,100vw);background:var(--card);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+body.bagopen #scrim{opacity:1;visibility:visible}
+body.bagopen #bag{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.bhd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.bhd h2{font-size:28px}
+.bhd h2 small{font:500 13px Manrope,sans-serif;color:var(--mut);margin-left:8px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:24px}
+.x:hover{background:rgba(0,0,0,.05)}
+#lines{flex:1;overflow:auto;padding:6px 20px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:80px;object-fit:contain;background:var(--bg);border-radius:10px}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px;width:max-content}
+.qty button{width:36px;height:36px;border:0;background:none;font-size:17px;border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.line .amt{font-weight:600;align-self:start;padding-top:2px}
+.empty{color:var(--mut);padding:40px 0;text-align:center}
+.bft{padding:18px 20px 22px;border-top:1px solid var(--line)}
+.ship{font-size:13px;color:var(--mut)}
+.meter{height:4px;border-radius:2px;background:var(--line);margin:8px 0 16px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);transition:width .4s}
+.sub{display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px}
+.bft .btn{width:100%}
+#msg{font-size:13px;color:var(--red);min-height:20px;margin:10px 0 0;text-align:center}
+
+@media (max-width:760px){
+ #hd nav{display:none}
+ #hd .bar{gap:6px}
+ #story{height:560vh}
+ .panel{left:20px;right:20px;width:auto;top:84px;transform:none}
+ #t0{transform:none}
+ .panel h1{font-size:44px}.panel h2{font-size:38px}
+ .panel p{font-size:15px;margin-top:10px}
+ .panel .row{margin-top:16px}
+ .stats{margin-top:14px;padding-top:12px;gap:20px}.stats b{font-size:26px}
+ #t1{top:auto;left:20px;right:20px;transform:none;width:auto}
+ .shopgrid{grid-template-columns:minmax(0,1fr)}
+ .shopimg{max-width:300px;margin:0 auto;aspect-ratio:4/5}
+ .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fgrid>div:first-child{grid-column:1/-1}
+}
+
+/* checkout popup */
+#co{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(18,28,23,.38);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#co.on{opacity:1;visibility:visible}
+.cobox{width:min(920px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--card);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#co.on .cobox{transform:none}
+.cohd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.steps{display:flex;gap:8px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--mut)}
+.steps li+li::before{content:"›";margin-right:8px}
+.steps .on{color:var(--ink);font-weight:700}
+.steps .done{color:var(--green)}
+.cogrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.sum{padding:24px;border-right:1px solid var(--line);background:var(--bg)}
+.sum h2,.del h2{font-size:30px;margin-bottom:16px}
+.sum .line{grid-template-columns:56px minmax(0,1fr) auto}
+.sum .line img{width:56px;height:70px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0;font-size:15px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;text-align:end}
+.sum .tot{font-weight:700;font-size:18px;padding-top:10px;border-top:1px solid var(--line)}
+.del{padding:24px;display:grid;gap:12px;align-content:start}
+.del label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.del input[type=text],.del input[type=email]{font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px}
+.del input:focus{outline:2px solid var(--green);outline-offset:0;border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.del fieldset{border:0;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.del legend{font-size:13px;font-weight:600;margin-bottom:6px}
+.opt{display:flex!important;align-items:center;gap:12px;grid-template-columns:none!important;font-weight:500!important;font-size:15px!important;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.opt input{width:18px;height:18px;accent-color:var(--green);margin:0}
+.opt span{flex:1}.opt small{display:block;color:var(--mut);font-size:13px}
+.del .btn{margin-top:6px;min-height:50px}
+.cdone{padding:48px 24px;text-align:center;grid-column:1/-1}
+.cdone h2{font-size:36px;margin-bottom:12px}
+.cdone p{color:var(--mut);max-width:46ch;margin:0 auto 22px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:0}
+@media (max-width:760px){.cogrid{grid-template-columns:minmax(0,1fr)}.sum{border-right:0;border-bottom:1px solid var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
+body.packshot{background:transparent}.packshot #hd,.packshot .panel,.packshot #hint,.packshot #load,.packshot #shop,.packshot footer{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<header id="hd"><div class="bar">
+  <a class="logo" href="#story" aria-label="Halve, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20a10 10 0 0 1-20 0z" fill="#bf2440"/><path d="M2 9h20" stroke="#0f4a38" stroke-width="2.4"/></svg>HALVE</a>
+  <nav aria-label="Story"><button data-go=".3">The fruit</button><button data-go=".58">The can</button><button data-go=".9">Inside</button></nav>
+  <button id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button>
+  <a class="btn" href="#shop">Shop</a>
+</div></header>
+
+<main>
+<section id="story" aria-label="Halve sparkling watermelon">
+  <div id="stage">
+    <canvas id="gl" aria-label="A watermelon splits open around a green can of Halve, then the can is cracked open" role="img"></canvas>
+    <div class="panel on" id="t0">
+      <p class="eyebrow">Sparkling watermelon · 12 fl oz</p>
+      <h1>Watermelon.<em>sparkling.</em></h1>
+      <p>Pressed watermelon and sparkling water with a squeeze of lime. No added sugar, nothing artificial.</p>
+      <div class="row"><button class="btn" data-add="4" data-open>Shop 4-pack · $14</button><button class="link" data-go=".9">See what's inside →</button></div>
+    </div>
+    <div class="panel" id="t1">
+      <p class="eyebrow">The fruit</p>
+      <h3>One whole melon, cold-pressed into every four cans.</h3>
+    </div>
+    <div class="panel" id="t2">
+      <p class="eyebrow">The can</p>
+      <h2>Best<em>ice cold.</em></h2>
+      <p>A slim 12 oz can that goes straight into the fridge door. Drink it from the can or pour it over ice.</p>
+    </div>
+    <div class="panel" id="t3">
+      <p class="eyebrow">Inside</p>
+      <h2>Crack it.<em>It's pink.</em></h2>
+      <p>Pressed watermelon, sparkling water and lime. The colour comes from the fruit and nothing else.</p>
+      <div class="stats"><div><b>35</b><span>Calories</span></div><div><b>0 g</b><span>Added sugar</span></div><div><b>4</b><span>Ingredients</span></div></div>
+      <div class="row"><a class="btn" href="#shop">Shop now</a></div>
+    </div>
+    <div id="hint"><i></i>Scroll</div>
+    <div id="load">Loading the 3D scene…</div>
+    <div id="fallback">The 3D scene needs WebGL, which this browser has turned off.</div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap shopgrid">
+    <div class="shopimg"><img src="img/pack.webp" alt="A can of Halve between two watermelon halves with a ribbon of pink juice" width="900" height="1200" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Shop</p>
+      <h2>Pick your <em>pack.</em></h2>
+      <p class="lead">Every order ships cold-packed in a box you can recycle, straight from our press.</p>
+      <div class="prod"><h3>Sparkling Watermelon</h3><span>12 fl oz cans · vegan · no added sugar</span></div>
+      <ul class="packs" id="packs"></ul>
+      <p class="note">Free shipping on orders over $40.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20a10 10 0 0 1-20 0z" fill="#bf2440"/><path d="M2 9h20" stroke="#0f4a38" stroke-width="2.4"/></svg>HALVE</a><p>Sparkling drinks pressed from whole fruit. Made in small batches and shipped cold.</p></div>
+      <div><h4>Shop</h4><ul><li>4-pack</li><li>12-pack</li><li>24-pack</li></ul></div>
+      <div><h4>About</h4><ul><li>Our press</li><li>Sourcing</li><li>Wholesale</li><li>Contact</li></ul></div>
+      <div><h4>Hours</h4><ul><li>Mon to Fri, 9 to 5</li><li>Orders ship Tuesday and Thursday</li></ul></div>
+    </div>
+    <div class="fbot"><span>Halve is a sample brand made for a design demo. Whole watermelon photo by Bigul Malayi and flesh texture from a photo by nandhuraj, both CC0 on the WordPress Photo Directory.</span><span>Privacy · Terms · Shipping</span></div>
+  </div>
+</footer>
+
+<div id="scrim"></div>
+<aside id="bag" aria-label="Your bag" aria-hidden="true">
+  <div class="bhd"><h2>Your bag<small id="bagN"></small></h2><button class="x" id="close" aria-label="Close bag">×</button></div>
+  <div id="lines"></div>
+  <div class="bft">
+    <div class="ship" id="shipTxt"></div><div class="meter"><i id="meter"></i></div>
+    <div class="sub"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="btn" id="checkout">Checkout</button>
+    <p id="msg" role="status"></p>
+  </div>
+</aside>
+
+<div id="co" role="dialog" aria-modal="true" aria-labelledby="coTitle" aria-hidden="true">
+  <div class="cobox">
+    <div class="cohd"><ol class="steps" id="steps"><li class="done">Bag</li><li class="on">Delivery</li><li>Payment</li></ol><button class="x" id="coClose" aria-label="Close checkout">×</button></div>
+    <div class="cogrid" id="coGrid">
+      <section class="sum"><h2 id="coTitle">Your order</h2><div id="coLines"></div>
+        <dl><dt>Subtotal</dt><dd id="coSub"></dd><dt>Shipping</dt><dd id="coShip"></dd><dt class="tot">Total</dt><dd class="tot" id="coTot"></dd></dl>
+      </section>
+      <form class="del" id="coForm" novalidate>
+        <h2>Delivery</h2>
+        <label>Email<input type="email" id="f-email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Full name<input type="text" id="f-name" autocomplete="name"></label>
+        <label>Street address<input type="text" id="f-street" autocomplete="street-address"></label>
+        <div class="two"><label>City<input type="text" id="f-city" autocomplete="address-level2"></label><label>Postal code<input type="text" id="f-zip" autocomplete="postal-code"></label></div>
+        <fieldset><legend>Delivery speed</legend>
+          <label class="opt"><input type="radio" name="speed" id="f-std" value="std" checked><span>Standard<small>3 to 5 days, packed cold</small></span><b id="stdPrice"></b></label>
+          <label class="opt"><input type="radio" name="speed" id="f-exp" value="exp"><span>Express<small>Next day, packed cold</small></span><b>$9</b></label>
+        </fieldset>
+        <p class="err" id="coErr" role="alert"></p>
+        <button class="btn" type="submit">Continue to payment</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const PACKS=[{id:'4',n:4,price:14},{id:'12',n:12,price:36},{id:'24',n:24,price:66}];
+const FREE=40, $=s=>document.querySelector(s), money=v=>'$'+v.toFixed(v%1?2:0);
+let bag={}, form={};
+const FIELDS=['f-email','f-name','f-street','f-city','f-zip'];
+const save=()=>window.claude?.hot?.snapshot?.(()=>({bag,form}));
+document.getElementById('packs').innerHTML=PACKS.map(p=>`<li><div class="n">${p.n}<small>cans</small></div><div class="pr"><b>${money(p.price)}</b>${p.n>4?`<em>Save ${Math.round((1-p.price/p.n/3.5)*100)}%</em>`:''}<span>${money(p.price/p.n)} a can</span></div><button class="btn" data-add="${p.id}" data-open aria-label="Add ${p.n}-pack to bag">Add</button></li>`).join('');
+function render(){
+  const ids=Object.keys(bag).filter(k=>bag[k]>0), items=ids.reduce((a,k)=>a+bag[k],0);
+  const total=ids.reduce((a,k)=>a+bag[k]*PACKS.find(p=>p.id===k).price,0);
+  $('#count').textContent=items; $('#count').classList.toggle('on',items>0);
+  $('#bagN').textContent=items?`${items} ${items>1?'packs':'pack'}`:'';
+  $('#lines').innerHTML=ids.length?ids.map(k=>{const p=PACKS.find(x=>x.id===k);return `<div class="line"><img src="img/pack.webp" alt=""><div><h4>Sparkling Watermelon</h4><p>${p.n}-pack · ${money(p.price)}</p><div class="qty"><button data-q="${k}" data-d="-1" aria-label="One less ${p.n}-pack">−</button><span>${bag[k]}</span><button data-q="${k}" data-d="1" aria-label="One more ${p.n}-pack">+</button></div></div><div class="amt">${money(p.price*bag[k])}</div></div>`}).join(''):'<p class="empty">Your bag is empty.</p>';
+  $('#subtotal').textContent=money(total);
+  $('#meter').style.width=Math.min(100,total/FREE*100)+'%';
+  $('#shipTxt').textContent=total>=FREE?'Free shipping unlocked.':`${money(FREE-total)} away from free shipping.`;
+  $('#msg').textContent='';
+  const ship=shipCost(total);
+  $('#coLines').innerHTML=ids.map(k=>{const p=PACKS.find(x=>x.id===k);return `<div class="line"><img src="img/pack.webp" alt=""><div><h4>Sparkling Watermelon</h4><p>${p.n}-pack × ${bag[k]}</p></div><div class="amt">${money(p.price*bag[k])}</div></div>`}).join('');
+  $('#coSub').textContent=money(total); $('#coShip').textContent=ship?money(ship):'Free'; $('#coTot').textContent=money(total+ship);
+  $('#stdPrice').textContent=total>=FREE?'Free':'$5';
+  if(ids.length===0&&$('#co').classList.contains('on'))openCo(false);
+}
+function shipCost(total){return $('#f-exp').checked?9:total>=FREE?0:5}
+function openCo(o){
+  $('#co').classList.toggle('on',o);$('#co').setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';
+  if(o){showStep(1);openBag(false);setTimeout(()=>$('#f-email').focus(),50)}
+}
+function showStep(n){
+  [...$('#steps').children].forEach((li,i)=>{li.className=i<n?'done':i===n?'on':''});
+  $('#coForm').hidden=n!==1; document.querySelector('.sum').hidden=n!==1;
+  $('#coDone')?.remove();
+  if(n===2)$('#coGrid').insertAdjacentHTML('beforeend','<div class="cdone" id="coDone"><h2>Payment is off.</h2><p>Halve is a sample store, so the payment step stops here. No card is asked for, nothing was charged and no order was placed.</p><button class="btn" id="coBack">Back to the shop</button></div>');
+}
+function openBag(o){document.body.classList.toggle('bagopen',o);$('#bag').setAttribute('aria-hidden',!o);if(o)$('#close').focus()}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){bag[a.dataset.add]=(bag[a.dataset.add]||0)+1;render();save();if(a.hasAttribute('data-open'))openBag(true);return}
+  const q=e.target.closest('[data-q]');
+  if(q){bag[q.dataset.q]=Math.max(0,(bag[q.dataset.q]||0)+ +q.dataset.d);if(!bag[q.dataset.q])delete bag[q.dataset.q];render();save();return}
+  const g=e.target.closest('[data-go]');
+  if(g){const s=$('#story');scrollTo({top:s.offsetTop+ +g.dataset.go*(s.offsetHeight-innerHeight),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+});
+$('#bagBtn').onclick=()=>openBag(true);$('#close').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'){openBag(false);openCo(false)}});
+$('#checkout').onclick=()=>{if(Object.keys(bag).length)openCo(true);else $('#msg').textContent='Add a pack first.'};
+$('#coClose').onclick=()=>openCo(false);
+$('#co').addEventListener('click',e=>{if(e.target.id==='co')openCo(false);if(e.target.id==='coBack')openCo(false)});
+$('#coForm').addEventListener('input',e=>{if(e.target.name==='speed'){form['f-std']=$('#f-std').checked;form['f-exp']=$('#f-exp').checked}else if(e.target.id)form[e.target.id]=e.target.value;if(e.target.name==='speed')render();save()});
+$('#coForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const miss=FIELDS.filter(id=>!$('#'+id).value.trim()), email=$('#f-email').value.trim();
+  if(miss.length){$('#coErr').textContent='Fill in every field to continue.';$('#'+miss[0]).focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('#coErr').textContent='That email address looks incomplete.';$('#f-email').focus();return}
+  $('#coErr').textContent='';showStep(2);$('#coBack').focus();
+});
+const start=d=>{bag=d?.bag||{};form=d?.form||{};for(const[k,v]of Object.entries(form)){const el=document.getElementById(k);if(el){if(el.type==='radio')el.checked=v;else el.value=v}}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

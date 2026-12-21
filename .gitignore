@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Editor / tooling
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.log
+
+# Raw footage and video work: only the page files go to GitHub.
+*.mp4
+*.mov
+*.webm
+*.wav
+
+# Lavanda: keep index.html, *.css, *.js and media/; leave out the work folders.
+lavanda-landing/videos/
+lavanda-landing/video-src/
+lavanda-landing/promo/
+lavanda-landing/tools/
+lavanda-landing/video-prompts*.md
+
+# Promo videos and social thumbnails are for uploading, not for the page.
+*/video/
+*/thumbnails/

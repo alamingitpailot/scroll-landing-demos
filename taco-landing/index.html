@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold &amp; Fire tacos</title>
+<meta name="claude:search" content="A scroll-animated landing page for a taco restaurant. As you scroll, an empty golden corn taco shell stays pinned while cream, brick-red and deep green sections slide past, and seared steak cubes, shredded cheddar and diced tomato and onion fall into it, ending with the taco set down on a slate tray. Below are a photo menu with an order cart, the craft, ingredients, story and opening hours, in the style of a premium food brand site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2eadb,#17120e);--ink:light-dark(#1f1a15,#f1e7d4);--mute:light-dark(#5e5246,#bfae95);--card:light-dark(#fbf6ec,#221b15);--line:light-dark(#dccfb8,#3a2f25);--brick:#6b2814;--green:#34402a;--gold:#d7a04e;--cream:#f4e8d0;--serif:"Playfair Display",Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{display:block}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;font-size:14px;font-weight:700;text-decoration:none}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* header */
+#hdr{position:fixed;inset:0 0 auto;z-index:30;height:64px;display:flex;align-items:center;gap:6px;padding:0 max(3vw,10px);color:#1f1a15;transition:background .3s,color .3s}
+#hdr.lt{color:var(--cream)}
+#hdr.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#crumbs{display:flex;gap:8px;font-size:14px;font-weight:500;opacity:.85}
+#crumbs a{text-decoration:none;padding:10px 0}#crumbs a:hover{text-decoration:underline}
+#crumbs span{opacity:.5;padding:10px 0}
+#hdr .sp{flex:1}
+#hdr .btn{background:#1f1a15;color:var(--cream);border-color:#1f1a15;min-height:40px;padding:0 18px;font-size:13px}
+#hdr.lt .btn{background:none;color:var(--cream);border-color:var(--cream)}
+#hdr.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:640px){#crumbs{display:none}}
+
+/* scroll story: three sections scroll by, the taco stays pinned above them */
+#story{position:relative}
+#pin{position:sticky;top:0;height:100vh;height:100svh;z-index:5;pointer-events:none;color:#1f1a15;overflow:hidden}
+#pin.lt{color:var(--cream)}
+#pin button{pointer-events:auto}
+#art{position:absolute;right:2vw;top:58%;width:min(60vw,980px);transform:translateY(-50%)}
+#taco{position:relative;aspect-ratio:1400/1000;animation:bob 4.5s ease-in-out infinite;will-change:transform}
+#taco.still{animation:none}
+@keyframes bob{50%{translate:0 -10px}}
+.sh{position:absolute;inset:0;width:100%;height:100%}
+#drops{position:absolute;inset:0}
+.pc{position:absolute;left:0;top:0;height:auto;opacity:0;will-change:transform}
+#tray{position:absolute;left:-16%;width:132%;bottom:-24%;height:auto;opacity:0}
+#smoke{position:absolute;left:40%;top:-10%;width:min(48vw,760px);opacity:0;animation:rise 9s linear infinite}
+@keyframes rise{from{translate:0 8%}to{translate:0 -8%}}
+.sec{position:relative;z-index:1;color:var(--cream)}
+#s1{height:150vh;margin-top:-100vh;margin-top:-100svh;background:radial-gradient(90% 70% at 65% 45%,#f7f0e3,#e9dcc4);color:#1f1a15}
+#s2{height:330vh;background:radial-gradient(80% 60% at 62% 35%,#94401d,#55190b 80%)}
+#s3{height:330vh;background:radial-gradient(80% 60% at 60% 35%,#53613a,#232c19 82%)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 max(7vw,16px)}
+.copy{max-width:min(36vw,520px)}
+.copy h1,.copy h2{font-size:clamp(40px,4.9vw,86px);line-height:.98;text-transform:uppercase;margin-bottom:20px}
+#s1 h1{font-size:clamp(58px,8.6vw,146px);line-height:.92}
+.copy .k{color:var(--gold);font-weight:700;font-size:14px;margin:0 0 12px}
+.copy p{margin:0 0 22px;max-width:36ch;opacity:.85}
+.swap{display:grid}.swap>*{grid-area:1/1;transition:opacity .4s}
+.swap .b,.swap.alt .a{opacity:0;pointer-events:none}.swap.alt .b{opacity:1;pointer-events:auto}
+#rail{position:absolute;right:max(1.5vw,6px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
+#rail small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;opacity:.7;margin-bottom:8px}
+.dot{width:44px;height:30px;display:grid;place-items:center}
+.dot i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,transform .3s}
+.dot.on i{background:currentColor;transform:scale(1.25)}
+.arw{position:absolute;top:50%;transform:translateY(-50%);opacity:.75}
+#prev{left:max(1vw,2px)}#next{right:calc(max(1.5vw,6px) + 44px)}
+#dash{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px}
+#dash i{height:3px;width:18px;border-radius:2px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
+#dash i.on{width:36px;opacity:.9}
+@media(max-width:760px){
+ #art{left:50%;right:auto;top:auto;bottom:4svh;width:min(104vw,600px);transform:translateX(-50%)}
+ .stick{align-items:flex-start;padding-top:88px;padding-right:60px}
+ .copy{max-width:none}
+ .copy p{font-size:15px;margin-bottom:14px}
+ #smoke{left:20%;width:90vw}
+ .arw{display:none}
+}
+
+/* floating cart */
+#fab{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:25;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#2a1a0c;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#fab b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#1f1a15;color:var(--cream);font-size:13px;line-height:22px}
+#fab b:empty{display:none}
+
+/* menu */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:40px}
+.head h2{font-size:clamp(36px,5vw,52px)}
+.head p{margin:12px 0 0;max-width:52ch;color:var(--mute)}
+#q{font:inherit;font-size:16px;min-height:44px;width:min(100%,300px);padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.ph{aspect-ratio:4/3;border-radius:14px;display:grid;place-items:center;padding:14px;margin-bottom:10px;overflow:hidden}
+.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.card h3{font-size:24px}
+.card p{margin:0;color:var(--mute);flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.card .pr{font-family:var(--serif);font-size:24px;font-weight:700}
+#none{color:var(--mute)}
+
+/* craft */
+#craft{background:var(--brick);color:var(--cream)}
+#craft .head p,#ingredients .head p{color:rgba(244,232,208,.8)}
+#steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px}
+#steps div{border-top:2px solid rgba(244,232,208,.3);padding-top:22px}
+#steps b{display:block;font-family:var(--serif);font-size:clamp(44px,5vw,64px);color:var(--gold);line-height:1;margin-bottom:14px}
+#steps h3{font-size:26px;margin-bottom:8px}
+#steps p{margin:0;opacity:.85;max-width:38ch}
+
+/* ingredients */
+#ingredients{background:var(--green);color:var(--cream)}
+#ingredients .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 80px;align-items:start}
+#ingredients .head{margin:0;display:block}
+#ing{list-style:none;margin:0;padding:0}
+#ing li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(244,232,208,.18)}
+#ing i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+#ing span{font-weight:700;flex:1}
+#ing em{font-style:normal;opacity:.75;font-size:15px;text-align:right}
+
+/* story */
+#about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 72px;align-items:center}
+#about h2{font-size:clamp(36px,5vw,52px);margin-bottom:22px}
+#about p{margin:0 0 16px;max-width:58ch;font-size:17px}
+#about p.lead{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:700}
+#plate{margin:0}
+#plate img{display:block;width:100%;height:auto;border-radius:24px}
+
+/* order */
+#order{background:var(--brick);color:var(--cream)}
+#order .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px 80px;align-items:start}
+#order h2{font-size:clamp(40px,6vw,72px);text-transform:uppercase;margin-bottom:18px}
+#order .wrap>div>p{margin:0 0 28px;opacity:.85;max-width:44ch}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:0 0 24px}
+.hrs dt{font-weight:700}.hrs dd{margin:0;opacity:.85}
+#bag{background:var(--cream);color:#1f1a15;border-radius:22px;padding:26px}
+#bag h3{font-size:28px;margin-bottom:14px}
+#lines{list-style:none;margin:0;padding:0}
+#lines li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #dccfb8}
+#lines li span{flex:1;font-weight:500}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid #cbb999;font-weight:700}
+.qty b{width:24px;text-align:center}
+#empty{color:#6b5d4f;margin:0 0 6px}
+#tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;font-weight:700;margin:18px 0}
+#bag .btn{width:100%;justify-content:center;background:#1f1a15;color:var(--cream);border-color:#1f1a15}
+#bag .btn[disabled]{opacity:.4;cursor:default}
+
+/* footer */
+footer{background:#14100c;color:#d9cbb2;padding:48px max(5vw,16px) 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:baseline;justify-content:space-between}
+footer strong{font-family:var(--serif);font-size:30px;color:var(--cream)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer nav a{text-decoration:none;padding:10px 0}
+footer small{display:block;width:100%;font-size:13px;opacity:.6}
+footer small a{text-decoration:underline}
+
+/* overlay nav + toast */
+#nav{position:fixed;inset:0;z-index:40;background:#1a1410;color:var(--cream);padding:24px max(6vw,16px);display:flex;flex-direction:column}
+#nav[hidden]{display:none}
+#nav .top{display:flex;justify-content:space-between;align-items:center}
+#nav .top strong{font-family:var(--serif);font-size:24px}
+#nav ul{list-style:none;margin:auto 0;padding:0}
+#nav li a{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(40px,7vw,80px);line-height:1.15;text-decoration:none}
+#nav li a:hover{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:45;background:#1f1a15;color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#taco,#smoke{animation:none}.swap>*,#toast,#hdr{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+ <button class="ib" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav id="crumbs" aria-label="Sections"><a href="#menu">Menu</a><span>/</span><a href="#craft">Craft</a><span>/</span><a href="#ingredients">Ingredients</a><span>/</span><a href="#about">Story</a></nav>
+ <div class="sp"></div>
+ <button class="ib" id="find" aria-label="Search the menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+ <a class="btn" href="#order">Order now</a>
+</header>
+
+<div id="nav" hidden>
+ <div class="top"><strong>Fold &amp; Fire</strong><button class="ib" id="close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <ul><li><a href="#menu">Menu</a></li><li><a href="#craft">Craft</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#about">Story</a></li><li><a href="#order">Order</a></li></ul>
+</div>
+
+<main>
+<section id="story" aria-label="How the taco is built">
+ <div id="pin">
+  <img id="smoke" src="img/smoke.webp" alt="">
+  <div id="art">
+   <img id="tray" src="img/tray.webp" width="1800" height="420" alt="">
+   <div id="taco" role="img" aria-label="A crisp corn taco shell filling with seared steak, cheddar and pico de gallo">
+    <img class="sh" src="img/shell-back.webp" alt="" fetchpriority="high">
+    <div id="drops"></div>
+    <img class="sh" src="img/shell-front.webp" alt="" fetchpriority="high">
+   </div>
+  </div>
+  <button class="ib arw" id="prev" aria-label="Previous step"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="ib arw" id="next" aria-label="Next step"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div id="rail"><small>Scroll</small></div>
+  <div id="dash"><i></i><i></i><i></i></div>
+ </div>
+ <div class="sec" id="s1"><div class="stick"><div class="copy"><h1>Made<br>to<br>fold.</h1></div></div></div>
+ <div class="sec" id="s2"><div class="stick"><div class="copy"><p class="k">Step 2</p><h2>Fire<br>meets<br>flavor</h2><p>Steak seared hard over mesquite, cut into thick cubes while it still smokes, then buried under sharp aged cheddar.</p><a class="btn" href="#craft">Learn more</a></div></div></div>
+ <div class="sec" id="s3"><div class="stick"><div class="copy"><p class="k">Step 3</p><h2>Folded to<br>perfection.</h2><div class="swap" id="swap"><div class="a"><p>Ripe tomato and white onion, diced every morning, go on seconds before the taco reaches your hands.</p><a class="btn" href="#menu">Read more ›</a></div><div class="b"><p>One shell, folded while warm and fried until it snaps, so it holds everything without breaking.</p><a class="btn" href="#menu">Learn more ›</a></div></div></div></div></div>
+</section>
+
+
+<section class="band" id="menu">
+ <div class="wrap">
+  <div class="head"><div><h2>The menu</h2><p>One shell, three fillings. Every taco is fried and folded to order.</p></div><input id="q" type="search" placeholder="Search tacos" aria-label="Search tacos"></div>
+  <div id="grid"></div>
+  <p id="none" hidden>No taco matches that search.</p>
+ </div>
+</section>
+
+<section class="band" id="craft">
+ <div class="wrap">
+  <div class="head"><div><h2>Pressed, fired, folded</h2><p>Three steps, done by hand, every time.</p></div></div>
+  <div id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="ingredients">
+ <div class="wrap">
+  <div class="head"><h2>Eight ingredients. Nothing hidden.</h2><p>Everything in the steak taco, in the order it goes in. No fillers, no premixes, no shortcuts on the shell.</p></div>
+  <ul id="ing"></ul>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <figure id="plate"><img src="img/story.webp" width="1200" height="984" loading="lazy" alt="Three tacos topped with pico de gallo and lettuce on a blue plate"></figure>
+  <div>
+   <h2>Our story</h2>
+   <p class="lead">It started as a two-burner stall at a Saturday market, selling one taco and nothing else.</p>
+   <p>The shell was the point. Masa pressed before sunrise, fried to order and folded while it was still soft enough to take a shape, so it set crisp around the filling instead of shattering on the first bite.</p>
+   <p>We still make one kind of shell. We have added a few fillings since.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="order">
+ <div class="wrap">
+  <div>
+   <h2>Hungry yet?</h2>
+   <p>Order ahead and pick up at the counter, or walk in. The fryer is on from open to close.</p>
+   <dl class="hrs"><dt>Mon–Thu</dt><dd>11:00 – 22:00</dd><dt>Fri–Sat</dt><dd>11:00 – 00:00</dd><dt>Sunday</dt><dd>12:00 – 21:00</dd><dt>Address</dt><dd>214 Market Street</dd></dl>
+  </div>
+  <div id="bag">
+   <h3>Your order</h3>
+   <p id="empty">Nothing yet. Add tacos from the menu.</p>
+   <ul id="lines"></ul>
+   <div id="tot"><span>Total</span><span id="sum">$0.00</span></div>
+   <button class="btn" id="place" disabled>Place order</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong>Fold &amp; Fire</strong>
+  <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#craft">Craft</a><a href="#ingredients">Ingredients</a><a href="#about">Story</a><a href="#order">Order</a></nav>
+  <small>Fold &amp; Fire is a sample brand: the menu, prices, hours, address and story are placeholder content. © 2026</small>
+  <small>Photos, all CC0 public domain, also used as textures for the animated taco: steak by Keilyn Mariela Zamora Espinoza via the <a href="https://wordpress.org/photos/photo/6356b0da54/">WordPress Photo Directory</a>; tacos via <a href="https://www.rawpixel.com/image/5925753/free-taco-image-public-domain-food-cc0-photo">rawpixel</a>; chicken tacos by Jakub Kapusnak via <a href="https://www.rawpixel.com/image/448314/free-photo-image-tacos-healthy-cheese">rawpixel</a>; carnitas taco and cheddar by Missvain and diced tomatoes by Alabama Extension via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; story photo by Manjil Aryal via the <a href="https://wordpress.org/photos/photo/6006a142c0/">WordPress Photo Directory</a>.</small>
+ </div>
+</footer>
+
+<button id="fab" aria-label="Go to your order"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count"></b></button>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=seed=>()=>((seed=seed*16807%2147483647)-1)/2147483646;
+const cl=v=>v<0?0:v>1?1:v;
+const ss=(a,b,p)=>cl((p-a)/(b-a));
+
+const DROPS=[{"s":"steak-1","x":45.47,"y":37.95,"w":7.63,"r":21,"l":0,"o":0.114,"c":0.481},{"s":"steak-2","x":23.56,"y":48.51,"w":8.94,"r":-34,"l":0,"o":0.152,"c":0.187},{"s":"steak-3","x":67.49,"y":29.77,"w":7.71,"r":-9,"l":0,"o":0.118,"c":0.771},{"s":"steak-4","x":64.92,"y":32.04,"w":9.48,"r":-12,"l":0,"o":0.776,"c":0.734},{"s":"steak-5","x":41.1,"y":34.43,"w":8.24,"r":35,"l":0,"o":0.99,"c":0.434},{"s":"steak-6","x":37.05,"y":38.55,"w":9.02,"r":-28,"l":0,"o":0.948,"c":0.375},{"s":"steak-7","x":31.92,"y":44.71,"w":9.15,"r":-20,"l":0,"o":0.24,"c":0.299},{"s":"steak-8","x":52.22,"y":36.26,"w":8.52,"r":36,"l":0,"o":0.47,"c":0.568},{"s":"steak-1","x":21.96,"y":51.28,"w":8.21,"r":18,"l":0,"o":0.071,"c":0.162},{"s":"steak-2","x":33.32,"y":43.41,"w":9.48,"r":35,"l":0,"o":0.661,"c":0.319},{"s":"steak-3","x":75.87,"y":33.75,"w":8.86,"r":-21,"l":0,"o":0.908,"c":0.866},{"s":"steak-4","x":69.46,"y":35.79,"w":7.91,"r":-1,"l":0,"o":0.595,"c":0.783},{"s":"steak-5","x":68.35,"y":29.99,"w":8.6,"r":19,"l":0,"o":0.689,"c":0.781},{"s":"steak-6","x":60.47,"y":29.81,"w":8.75,"r":23,"l":0,"o":0.438,"c":0.683},{"s":"steak-7","x":54.22,"y":30.76,"w":9.34,"r":37,"l":0,"o":0.25,"c":0.604},{"s":"steak-8","x":24.49,"y":44.22,"w":9.59,"r":33,"l":0,"o":0.587,"c":0.208},{"s":"cheddar-1","x":21.17,"y":42.53,"w":13.52,"r":33,"l":1,"o":0.04,"c":0.17},{"s":"cheddar-2","x":62.77,"y":26.71,"w":12.79,"r":-5,"l":1,"o":0.181,"c":0.718},{"s":"cheddar-3","x":52.42,"y":26.22,"w":12.11,"r":-29,"l":1,"o":0.47,"c":0.591},{"s":"cheddar-4","x":42.48,"y":30.5,"w":10.45,"r":-20,"l":1,"o":0.33,"c":0.459},{"s":"cheddar-5","x":59.14,"y":27.49,"w":14.05,"r":30,"l":1,"o":0.037,"c":0.672},{"s":"cheddar-6","x":25.14,"y":42.05,"w":10.5,"r":11,"l":1,"o":0.865,"c":0.22},{"s":"cheddar-7","x":67.33,"y":29.34,"w":13.73,"r":19,"l":1,"o":0.413,"c":0.769},{"s":"cheddar-8","x":30.35,"y":37.37,"w":13.24,"r":40,"l":1,"o":0.442,"c":0.294},{"s":"cheddar-9","x":23.2,"y":43.58,"w":10.56,"r":-4,"l":1,"o":0.438,"c":0.193},{"s":"cheddar-10","x":59.55,"y":28.3,"w":14.17,"r":37,"l":1,"o":0.799,"c":0.675},{"s":"cheddar-1","x":60.09,"y":27.39,"w":10.06,"r":12,"l":1,"o":0.093,"c":0.684},{"s":"cheddar-2","x":76.86,"y":26.11,"w":11.98,"r":-25,"l":1,"o":0.648,"c":0.894},{"s":"cheddar-3","x":28.09,"y":35.94,"w":11.25,"r":-6,"l":1,"o":0.415,"c":0.269},{"s":"cheddar-4","x":46.58,"y":28.27,"w":11.96,"r":-22,"l":1,"o":0.384,"c":0.514},{"s":"cheddar-5","x":72.87,"y":27.57,"w":13.77,"r":-32,"l":1,"o":0.276,"c":0.842},{"s":"cheddar-6","x":64.87,"y":27.13,"w":14.0,"r":24,"l":1,"o":0.267,"c":0.743},{"s":"cheddar-7","x":20.24,"y":43.52,"w":13.59,"r":34,"l":1,"o":0.999,"c":0.156},{"s":"cheddar-8","x":47.24,"y":29.73,"w":12.31,"r":4,"l":1,"o":0.332,"c":0.52},{"s":"cheddar-9","x":63.25,"y":27.19,"w":14.0,"r":-16,"l":1,"o":0.981,"c":0.723},{"s":"cheddar-10","x":33.09,"y":35.31,"w":13.67,"r":12,"l":1,"o":0.044,"c":0.333},{"s":"cheddar-1","x":61.88,"y":25.53,"w":13.48,"r":9,"l":1,"o":0.988,"c":0.71},{"s":"cheddar-2","x":64.83,"y":25.98,"w":10.65,"r":-36,"l":1,"o":0.126,"c":0.745},{"s":"cheddar-3","x":75.68,"y":28.75,"w":10.43,"r":16,"l":1,"o":0.1,"c":0.874},{"s":"cheddar-4","x":72.56,"y":29.88,"w":10.62,"r":-21,"l":1,"o":0.075,"c":0.833},{"s":"cheddar-5","x":64.47,"y":27.82,"w":12.67,"r":10,"l":1,"o":0.65,"c":0.737},{"s":"cheddar-6","x":68.29,"y":25.37,"w":13.68,"r":8,"l":1,"o":0.954,"c":0.789},{"s":"cheddar-7","x":54.66,"y":24.72,"w":12.09,"r":29,"l":1,"o":0.036,"c":0.622},{"s":"cheddar-8","x":23.79,"y":41.06,"w":13.95,"r":-11,"l":1,"o":0.747,"c":0.206},{"s":"cheddar-9","x":44.11,"y":31.01,"w":12.72,"r":-28,"l":1,"o":0.444,"c":0.478},{"s":"cheddar-10","x":58.66,"y":24.49,"w":10.2,"r":-33,"l":1,"o":0.293,"c":0.672},{"s":"cheddar-1","x":40.75,"y":32.18,"w":12.28,"r":32,"l":1,"o":0.682,"c":0.434},{"s":"cheddar-2","x":30.09,"y":38.57,"w":12.61,"r":8,"l":1,"o":0.62,"c":0.289},{"s":"cheddar-3","x":32.77,"y":32.66,"w":10.61,"r":19,"l":1,"o":0.638,"c":0.334},{"s":"cheddar-4","x":45.11,"y":27.73,"w":13.85,"r":19,"l":1,"o":0.901,"c":0.497},{"s":"dice-1","x":56.98,"y":24.82,"w":4.77,"r":4,"l":2,"o":0.988,"c":0.65},{"s":"dice-2","x":35.42,"y":27.02,"w":5.13,"r":18,"l":2,"o":0.845,"c":0.378},{"s":"dice-3","x":30.67,"y":33.32,"w":4.83,"r":-10,"l":2,"o":0.381,"c":0.307},{"s":"dice-4","x":39.13,"y":28.51,"w":5.14,"r":-38,"l":2,"o":0.978,"c":0.421},{"s":"dice-5","x":55.77,"y":24.29,"w":4.95,"r":-34,"l":2,"o":0.911,"c":0.636},{"s":"dice-6","x":60.36,"y":21.59,"w":5.43,"r":-11,"l":2,"o":0.607,"c":0.699},{"s":"dice-1","x":38.5,"y":27.03,"w":5.03,"r":-23,"l":2,"o":0.628,"c":0.417},{"s":"dice-2","x":69.83,"y":23.47,"w":4.58,"r":16,"l":2,"o":0.033,"c":0.812},{"s":"dice-3","x":39.58,"y":29.15,"w":5.44,"r":1,"l":2,"o":0.747,"c":0.426},{"s":"dice-4","x":29.66,"y":35.46,"w":4.91,"r":6,"l":2,"o":0.531,"c":0.29},{"s":"dice-5","x":70.28,"y":22.65,"w":4.51,"r":21,"l":2,"o":0.967,"c":0.82},{"s":"dice-6","x":35.28,"y":27.59,"w":5.29,"r":19,"l":2,"o":0.963,"c":0.376},{"s":"dice-1","x":27.2,"y":32.8,"w":5.37,"r":10,"l":2,"o":0.967,"c":0.265},{"s":"dice-2","x":64.22,"y":24.13,"w":5.27,"r":-39,"l":2,"o":0.264,"c":0.741},{"s":"dice-3","x":26.8,"y":36.42,"w":5.21,"r":-7,"l":2,"o":0.585,"c":0.252},{"s":"dice-4","x":64.81,"y":21.44,"w":4.3,"r":-11,"l":2,"o":0.471,"c":0.754},{"s":"dice-5","x":53.01,"y":21.18,"w":4.61,"r":38,"l":2,"o":0.221,"c":0.609},{"s":"dice-6","x":23.37,"y":36.76,"w":5.44,"r":-2,"l":2,"o":0.649,"c":0.209},{"s":"onion-1","x":28.28,"y":37.02,"w":2.17,"r":23,"l":2,"o":0.116,"c":0.269},{"s":"onion-2","x":33.6,"y":30.45,"w":2.42,"r":7,"l":2,"o":0.67,"c":0.349},{"s":"onion-3","x":59.62,"y":21.01,"w":2.44,"r":-21,"l":2,"o":0.885,"c":0.691},{"s":"onion-4","x":54.93,"y":21.58,"w":2.58,"r":-5,"l":2,"o":0.033,"c":0.631},{"s":"onion-1","x":40.41,"y":27.12,"w":2.82,"r":6,"l":2,"o":0.099,"c":0.44},{"s":"onion-2","x":56.82,"y":22.93,"w":2.84,"r":5,"l":2,"o":0.061,"c":0.652}];const drops=$('#drops');
+drops.innerHTML=DROPS.map(d=>`<img class="pc" src="img/${d.s}.webp" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%">`).join('');
+const R2=R(4);
+const pcs=[...drops.querySelectorAll('.pc')].map((el,i)=>{const d=DROPS[i];return{el,L:d.l,o:d.o,r:d.r,x:d.x,h:1.05+R2()*.6,s:R2()*360-180,t:-1}});
+/* [section, start, end] of each layer's fall, as progress through that section */
+const W=[[1,-.04,.5],[1,.42,1.08],[2,-.02,.58]];
+
+/* stage chrome */
+const story=$('#story'),pin=$('#pin'),hdr=$('#hdr'),taco=$('#taco'),tray=$('#tray'),smoke=$('#smoke'),art=$('#art'),swap=$('#swap');
+const secs=[1,2,3].map(i=>$('#s'+i));
+$('#rail').insertAdjacentHTML('beforeend',['The shell','Fire','Fold','Served'].map((t,i)=>`<button class="dot" data-i="${i}" aria-label="${t}"><i></i></button>`).join(''));
+const dots=[...document.querySelectorAll('.dot')],dash=[...document.querySelectorAll('#dash i')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOPS=[[0,0],[1,.3],[2,.32],[2,.97]];
+let si=-1;
+function go(i){
+ i=Math.max(0,Math.min(3,i));const [k,f]=STOPS[i],el=secs[k];
+ scrollTo({top:story.offsetTop+el.offsetTop+f*(el.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'});
+}
+function frame(){
+ const vh=innerHeight,rs=secs.map(e=>e.getBoundingClientRect());
+ const prog=rs.map(r=>-r.top/(r.height-vh));
+ const aw=art.offsetWidth;
+ for(const q of pcs){
+  const [k,a,b]=W[q.L],st=a+(b-a)*.6*q.o,t=cl((prog[k]-st)/((b-a)*.4));
+  if(t===q.t&&!resized)continue;q.t=t;
+  const e=1-(1-t)**2;
+  q.el.style.opacity=t>0?1:0;
+  if(t>0)q.el.style.transform=`translate(-50%,-50%) translate(${((1-e)*(62-q.x)*aw/100*.6).toFixed(1)}px,${(-(1-e)*q.h*vh).toFixed(1)}px) rotate(${(q.r+(1-e)*q.s).toFixed(1)}deg)`;
+ }
+ resized=false;
+ const te=1-(1-ss(.62,.93,prog[2]))**3;
+ tray.style.opacity=te;
+ tray.style.transform=`translateY(${((1-te)*140).toFixed(1)}%)`;
+ taco.style.transform=`translateY(${(te*15).toFixed(2)}%) scale(${(1+te*.1).toFixed(3)})`;
+ taco.classList.toggle('still',te>0);
+ smoke.style.opacity=(ss(-.5,0,prog[1])*(1-ss(.85,1.2,prog[1]))*.5).toFixed(3);
+ swap.classList.toggle('alt',prog[2]>.7);
+ const n=rs[1].top>vh*.5?0:rs[2].top>vh*.5?1:prog[2]<.62?2:3;
+ if(n!==si){
+  si=n;const c=Math.min(n,2);
+  dots.forEach((d,i)=>d.classList.toggle('on',i===n));
+  dash.forEach((d,i)=>d.classList.toggle('on',i===c));
+ }
+ // header and pinned controls follow whichever section sits under them
+ const under=y=>rs.findIndex(r=>r.top<=y&&r.bottom>y);
+ const h=under(32),m=under(vh/2),past=rs[2].bottom<=80;
+ hdr.classList.toggle('solid',past);
+ hdr.classList.toggle('lt',!past&&h>0);
+ pin.classList.toggle('lt',m>0);
+}
+let raf=0,resized=false;const tick=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;frame()}))};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{resized=true;tick()});
+dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+$('#prev').addEventListener('click',()=>go(si-1));
+$('#next').addEventListener('click',()=>si<3?go(si+1):$('#menu').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+
+/* menu + cart */
+const ITEMS=[
+ {id:'beef',name:'Classic beef',d:'Seasoned ground beef, frilly lettuce, crisp yellow corn shell.',price:4.25,img:'hero',bg:'#6b2814',alt:'Crispy beef tacos with lettuce'},
+ {id:'carnitas',name:'Carnitas crunch',d:'Shredded pork, pico de gallo and lime, with cheddar on the side.',price:4.5,img:'menu-carnitas',bg:'#34402a',alt:'Carnitas taco with pico de gallo, lime and shredded cheddar'},
+ {id:'tinga',name:'Chicken tinga',d:'Chipotle chicken, black beans, crumbled cotija, shredded lettuce.',price:4,img:'menu-chicken',bg:'#2b2420',alt:'A row of chicken tacos with black beans and cotija'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=v=>'$'+v.toFixed(2);
+$('#grid').innerHTML=ITEMS.map(it=>`<article class="card" data-id="${it.id}"><div class="ph" style="background:${it.bg}"><img src="img/${it.img}.webp" alt="${esc(it.alt)}" loading="lazy"></div><h3>${esc(it.name)}</h3><p>${esc(it.d)}</p><div class="row"><span class="pr">${money(it.price)}</span><button class="btn fill" data-add="${it.id}">Add</button></div></article>`).join('');
+$('#steps').innerHTML=[
+ ['6 a.m.','Press','Masa is mixed, rested and pressed into rounds by hand before the doors open.'],
+ ['2 min','Fire','Steak sears two minutes a side over mesquite: charred at the edges, pink in the middle.'],
+ ['90 sec','Fold','From fryer to your hands, so the shell still crackles on the first bite.']
+].map(([f,h,d])=>`<div><b>${f}</b><h3>${h}</h3><p>${d}</p></div>`).join('');
+$('#ing').innerHTML=[
+ ['#e2a540','Corn masa','stone-ground daily'],['#57291a','Chuck steak','seared over mesquite, cubed'],['#ee9d1a','Aged cheddar','grated to order'],['#d02e1d','Roma tomato','diced each morning'],
+ ['#ece5d3','White onion','finely diced'],['#2c7428','Cilantro','leaves only'],['#a6c447','Lime','squeezed at the pass'],['#f4f0e6','Sea salt','flaked, last thing on']
+].map(([c,n,d])=>`<li><i style="background:${c}"></i><span>${n}</span><em>${d}</em></li>`).join('');
+
+let cart={},q='';
+const toastEl=$('#toast');let tt0;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt0);tt0=setTimeout(()=>toastEl.classList.remove('on'),2400)}
+function save(){window.claude?.hot?.snapshot(()=>({cart,q}))}
+function renderCart(){
+ const ids=Object.keys(cart).filter(id=>cart[id]>0&&ITEMS.some(i=>i.id===id));
+ let n=0,sum=0;
+ $('#lines').innerHTML=ids.map(id=>{const it=ITEMS.find(i=>i.id===id),k=cart[id];n+=k;sum+=k*it.price;
+  return `<li><span>${esc(it.name)}</span><div class="qty"><button data-dec="${id}" aria-label="One less ${esc(it.name)}">−</button><b>${k}</b><button data-add="${id}" aria-label="One more ${esc(it.name)}">+</button></div></li>`}).join('');
+ $('#empty').hidden=n>0;$('#sum').textContent=money(sum);$('#count').textContent=n||'';$('#place').disabled=!n;
+}
+function filter(){
+ const t=q.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.card').forEach(c=>{const it=ITEMS.find(i=>i.id===c.dataset.id),ok=!t||(it.name+' '+it.d).toLowerCase().includes(t);c.hidden=!ok;shown+=ok});
+ $('#none').hidden=shown>0;
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),d=e.target.closest('[data-dec]');
+ if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;renderCart();save();if(a.closest('.card'))toast(ITEMS.find(i=>i.id===id).name+' added')}
+ if(d){const id=d.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)-1);renderCart();save()}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;filter();save()});
+$('#place').addEventListener('click',()=>toast('This is a sample site, so the order was not sent.'));
+$('#fab').addEventListener('click',()=>$('#order').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+$('#find').addEventListener('click',()=>{$('#menu').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#q').focus({preventScroll:true}),reduce?0:600)});
+
+/* overlay nav */
+const nav=$('#nav'),burger=$('#burger');
+const openNav=o=>{nav.hidden=!o;burger.setAttribute('aria-expanded',o);if(o)$('#close').focus();else burger.focus()};
+burger.addEventListener('click',()=>openNav(true));
+$('#close').addEventListener('click',()=>openNav(false));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden)openNav(false)});
+
+const start=d=>{cart=d?.cart||{};q=d?.q||'';$('#q').value=q;renderCart();filter()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+frame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lavanda serum page</title>
+<meta name="claude:search" content="A one-page landing site for a lavender face serum concept called Lavanda. Scrolling scrubs a full-screen photographic video frame by frame: a serum bottle in a stone water basin in a sunset lavender field, the dropper lifting out and letting drops fall, then a top-down view of the water where the serum spreads and lettering forms. Headlines rise in word by word, and it ends in a shop of three sizes with a glass bag drawer, a three-step demo checkout with a 3D card that charges nothing, and a glass footer, in blush, lilac and plum.">
+<meta name="theme-color" content="#f3d9cf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;1,500&family=Manrope:wght@200..800&display=swap">
+<link rel="stylesheet" href="checkout.css">
+<link rel="stylesheet" href="lavanda.css">
+</head>
+<body class="loading">
+
+<div class="stage" aria-hidden="true">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="media/desktop/poster.webp"><img class="poster" src="media/portrait/poster.webp" alt="" fetchpriority="high"></picture>
+  <canvas id="film"></canvas>
+  <div class="agua"></div><div class="velo velo-left"></div><div class="velo velo-bottom"></div>
+  <div class="loadline"><i id="loadbar"></i></div>
+</div>
+
+<header class="header">
+  <a href="#top" class="logo" id="logo" aria-label="Lavanda, back to the start">lavanda</a>
+  <nav aria-label="Sections"><a href="#field" data-go="140">The serum</a><a href="#ritual" data-go="285">How to use</a><a href="#formula" data-go="455">Formula</a></nav>
+  <a class="buy-pill" href="#shop">Shop <span>$68</span></a>
+  <span class="bag-slot"><button class="co-bagbtn" id="bagbtn" type="button" aria-label="Open bag, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>0</b></button></span>
+</header>
+
+<!-- data-f: frames (0-870) on wide screens, data-fp: on tall screens (-1 hides it there). -->
+<main id="top">
+  <div class="beat hero txt" data-f="0 128" data-fp="0 122">
+    <p class="k">THE QUIET RITUAL</p>
+    <h1 class="giant" data-split>Calm, in<br>three drops.</h1>
+    <p class="s">Lavender face serum &middot; 30 ml.</p>
+    <div class="ctas"><a class="cta" href="#shop">Discover the serum <b>$68</b></a><a class="cta2" href="#field" data-go="140">Explore <span aria-hidden="true">&#8595;</span></a></div>
+  </div>
+  <div class="beat on-dark txt" id="field" data-f="146 236" data-fp="-1 -1">
+    <p class="k">THE SERUM</p>
+    <h2 class="big" data-split>Light as<br>evening air.</h2>
+    <p class="s">Lavender, aloe and hyaluronic acid.<br>Gentle care for every skin.</p>
+  </div>
+  <div class="beat top txt" id="ritual" data-f="272 420" data-fp="280 425">
+    <p class="k">HOW TO USE</p>
+    <h2 class="big" data-split>Three drops.<br>Then breathe.</h2>
+    <p class="s">Warm them between your fingertips.<br>Press into clean skin.</p>
+  </div>
+  <div class="beat right txt" id="formula" data-f="462 548" data-fp="528 596">
+    <p class="k">THE FORMULA</p>
+    <h2 class="big" data-split>Grown,<br>not invented.</h2>
+    <p class="s">Lavender oil, aloe leaf, hyaluronic acid.</p>
+  </div>
+  <div class="beat right txt" data-f="560 664" data-fp="606 700">
+    <p class="k">EVERY DAY</p>
+    <h2 class="big" data-split>Morning<br>and night.</h2>
+    <p class="s">Three drops, twice a day.<br>One bottle lasts about three months.</p>
+  </div>
+</main>
+
+<section class="catalog" id="shop" aria-labelledby="shop-title">
+  <p class="k">SHOP</p>
+  <h2 id="shop-title">Choose your ritual.</h2>
+  <p class="lead">One formula. Your size.</p>
+  <div class="items" id="items"></div>
+  <p class="perks">Free shipping over $50 &middot; Not right for your skin? Return it within 30 days.</p>
+</section>
+
+<footer class="site-footer">
+  <div class="foot-brand">
+    <a href="#top" class="foot-logo" aria-label="Lavanda, back to the start">lavanda</a>
+    <p>Three drops, morning and night.</p>
+    <a href="#top" class="foot-top">Back to the beginning <span aria-hidden="true">&#8593;</span></a>
+  </div>
+  <nav class="cols" aria-label="Footer">
+    <div><h4>Shop</h4><a href="#shop">Face serum</a><a href="#shop">15 ml bottle</a><a href="#shop">The duo</a></div>
+    <div><h4>Help</h4><a href="#shop">Shipping</a><a href="#shop">Returns</a><a href="#top">Contact</a></div>
+    <div><h4>Lavanda</h4><a href="#field" data-go="140">The serum</a><a href="#ritual" data-go="285">The ritual</a><a href="#formula" data-go="455">Formula</a></div>
+  </nav>
+  <p class="legal"><span>&copy; 2026 Lavanda</span><span>Concept store &middot; Not for sale</span></p>
+</footer>
+
+
+<script src="scene.js"></script>
+<script src="lavanda.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>
