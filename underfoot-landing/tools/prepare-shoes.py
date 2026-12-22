@@ -4,6 +4,8 @@
 Put the generated images in underfoot-landing/shoes-src/ named by shelf number:
     01.png  02.jpg  ...  10.webp
 Add "-flip" to a name when the toe points left (for example 03-flip.png).
+An optional close-up angle of the same pair goes in NN-detail.png (or
+NN-flip-detail.png): the page shows it instead of the side view up close.
 
 One-time setup (installs the background-removal model, about 180 MB on first run):
     python3 -m venv underfoot-landing/tools/.venv
@@ -14,8 +16,9 @@ Run from the repo root:
 
 For each image it removes the plain background (or keeps the transparency if
 the image already has it), crops to the shoe, turns the toe to the right,
-scales it to 1600 px wide and writes shoes/NN.webp. It then writes
-shoes/manifest.json, which tells the page which shelves have a photo.
+scales it to 1600 px wide and writes shoes/NN.webp (or shoes/NN-detail.webp).
+An image whose cut-out is newer than the source is not cut again. It then
+writes shoes/manifest.json, which tells the page which shelves have a photo.
 """
 import json
 import re
@@ -85,30 +88,40 @@ def main() -> int:
         print(f"Put the raw images in {SRC} first.")
         return 1
     OUT.mkdir(exist_ok=True)
-    photos = []
+    photos, details = {}, {}
     for path in sorted(SRC.iterdir()):
-        m = re.match(r"^(\d{1,2})(-flip)?\.(png|jpe?g|webp)$", path.name, re.I)
+        m = re.match(r"^(\d{1,2})(-flip)?(-detail)?\.(png|jpe?g|webp)$", path.name, re.I)
         if not m:
             continue
         n = int(m.group(1))
         if not 1 <= n <= 10:
             continue
+        name = f"{n:02d}{'-detail' if m.group(3) else ''}.webp"
+        (details if m.group(3) else photos)[n] = name
+        if (OUT / name).exists() and (OUT / name).stat().st_mtime > path.stat().st_mtime:
+            print(f"{path.name}: shoes/{name} is up to date")
+            continue
         img = cut_out(Image.open(path))
         bbox = img.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
         if not bbox:
             print(f"{path.name}: no shoe found, skipped")
+            (details if m.group(3) else photos).pop(n)
             continue
         img = img.crop(bbox)
         if m.group(2):
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
         if img.width > WIDTH:
             img = img.resize((WIDTH, round(img.height * WIDTH / img.width)), Image.LANCZOS)
-        name = f"{n:02d}.webp"
         img.save(OUT / name, "WEBP", quality=82, method=6)
-        photos.append({"id": n, "file": name})
         print(f"{path.name} -> shoes/{name} ({img.width}x{img.height})")
-    (OUT / "manifest.json").write_text(json.dumps({"photos": photos}, indent=2) + "\n")
-    print(f"{len(photos)} photo(s) listed in shoes/manifest.json")
+    listed = []
+    for n in sorted(photos):
+        entry = {"id": n, "file": photos[n]}
+        if n in details:
+            entry["detail"] = details[n]
+        listed.append(entry)
+    (OUT / "manifest.json").write_text(json.dumps({"photos": listed}, indent=2) + "\n")
+    print(f"{len(listed)} photo(s) listed in shoes/manifest.json, {sum('detail' in e for e in listed)} with a close-up angle")
     return 0
 
 

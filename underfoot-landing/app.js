@@ -88,8 +88,9 @@ function applyDim() {
   focus.intensity = 12 * dim;
   /* photos ignore scene lights, so the neighbours of the chosen pair are dimmed by hand */
   shoes.forEach((s, i) => {
-    const mat = s.userData.photo && s.children[0].material;
-    if (mat) mat.color.setScalar(dimShoe && i + 1 !== dimShoe ? 1 - 0.55 * dim : 1);
+    if (!s.userData.photo) return;
+    const v = dimShoe && i + 1 !== dimShoe ? 1 - 0.55 * dim : 1;
+    for (const plane of [s.userData.side, s.userData.detail]) plane?.material.color.setScalar(v);
   });
 }
 
@@ -168,29 +169,74 @@ const contactTex = (() => {
 async function loadPhotos() {
   const list = photoList;
   const tl = new THREE.TextureLoader();
-  await Promise.all(list.map(item => new Promise(done => tl.load(`shoes/${item.file}`, tex => { usePhoto(item.id, tex, item); done(); }, undefined, () => {
-    const shoe = shoes[item.id - 1]; /* photo missing: fall back to the 3D pair */
-    if (shoe && !shoe.children.length) { const m = buildShoe(SHOES[item.id - 1]); shoe.add(...m.children); shoe.scale.setScalar(1.08); }
-    done();
-  }))));
+  const load = file => new Promise(done => tl.load(`shoes/${file}`, done, undefined, () => done(null)));
+  await Promise.all(list.map(async item => {
+    const side = await load(item.file);
+    if (!side) { /* photo missing: fall back to the 3D pair */
+      const shoe = shoes[item.id - 1];
+      if (shoe && !shoe.children.length) { const m = buildShoe(SHOES[item.id - 1]); shoe.add(...m.children); shoe.scale.setScalar(1.08); }
+      return;
+    }
+    usePhoto(item.id, side, item);
+  }));
+  /* close-up angles are only needed after a click: fetch them once the wall is up.
+     A pair clicked before its close-up arrives simply keeps the side view. */
+  for (const item of list) {
+    if (!item.detail || !shoes[item.id - 1]?.userData.side) continue;
+    load(item.detail).then(tex => { if (tex) { useCloseUp(item.id, tex); renderer.initTexture(tex); } });
+  }
+}
+const photoMaterial = tex => {
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02, toneMapped: false });
+};
+const photoDepth = tex => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+/* The close-up angle of a pair (shoes/NN-detail.webp): it stands just in front
+   of the side view and takes over from it while the camera steps up. */
+function useCloseUp(n, tex) {
+  const shoe = shoes[n - 1], w = PHOTO_LEN * shoe.userData.scale, h = w * tex.image.height / tex.image.width;
+  const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
+  const plane = new THREE.Mesh(geo, photoMaterial(tex));
+  plane.material.opacity = 0; plane.material.depthWrite = false; plane.visible = false;
+  plane.position.z = 0.17; plane.customDepthMaterial = photoDepth(tex); /* nearer the front edge, where the sole meets the glass */
+  shoe.add(plane);
+  /* its own contact shadow, drawn after the LED glow so it still reads on a lit shelf */
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, 0.1), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: 0, depthWrite: false, color: 0x000000 }));
+  blob.rotation.x = -Math.PI / 2; blob.position.set(0, 0.003, 0.17); blob.renderOrder = 3; blob.visible = false; shoe.add(blob);
+  shoe.userData.detail = plane; shoe.userData.detailBlob = blob; shoe.userData.closeUp = { w, h, z: 0.17 };
 }
 function usePhoto(n, tex, item = {}) {
   const shoe = shoes[n - 1]; if (!shoe) return;
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const w = PHOTO_LEN * (item.scale || 1), h = w * tex.image.height / tex.image.width;
   const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
-  const plane = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02, toneMapped: false }));
+  const plane = new THREE.Mesh(geo, photoMaterial(tex));
   plane.castShadow = true;
-  plane.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  plane.customDepthMaterial = photoDepth(tex);
   shoe.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
   shoe.clear(); shoe.add(plane);
   /* a soft contact shadow so the photo sits on the glass */
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.96, 0.26), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: 0.9, depthWrite: false, color: 0x000000 }));
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.002; shoe.add(blob);
   shoe.scale.setScalar(1);
-  shoe.userData.height = h; shoe.userData.photo = true; shoe.userData.scale = item.scale || 1;
+  shoe.userData.height = h; shoe.userData.photo = true; shoe.userData.scale = item.scale || 1; shoe.userData.side = plane;
 }
 const isPhoto = n => !!shoes[n - 1]?.userData.photo;
+/* side view -> close-up angle: 0 shows the side view, 1 the close-up */
+const swap = { n: null, mix: 0, target: 0 };
+function swapTo(n, on) {
+  if (on && !shoes[n - 1]?.userData.detail) return;
+  if (on && swap.n && swap.n !== n) { swap.mix = 0; applySwap(); } /* still fading back on another shelf */
+  if (on) swap.n = n;
+  if (swap.n) swap.target = on ? 1 : 0;
+}
+function applySwap() {
+  const { side, detail } = shoes[swap.n - 1].userData, m = swap.mix;
+  side.material.opacity = 1 - m; side.visible = m < 0.999;
+  detail.material.opacity = m; detail.visible = m > 0.001;
+  const blob = shoes[swap.n - 1].userData.detailBlob; blob.material.opacity = 0.7 * m; blob.visible = detail.visible;
+  const close = m > 0.5;
+  if (detail.castShadow !== close) { detail.castShadow = close; side.castShadow = !close; renderer.shadowMap.needsUpdate = true; }
+}
 const turnTo = n => (isPhoto(n) ? 0 : DETAIL_TURN);
 
 /* ---------- camera framing ---------- */
@@ -219,16 +265,19 @@ const DETAIL_TURN = -0.55, DETAIL_LIFT = 0.07;
 function detailPose(n) {
   const { w, h } = viewport(), head = cssVar('--header'), foot = cssVar('--footer');
   const { x, y } = slot(n), sh = (shoes[n - 1].userData.height || 0.6) * shoes[n - 1].scale.y;
-  const box = { x0: x - 0.74, x1: x + 0.74, y0: y + DETAIL_LIFT - 0.1, y1: y + DETAIL_LIFT + sh + 0.08, z: SHOE_Z };
+  const pair = shoes[n - 1].userData.closeUp || { w: PHOTO_LEN * (shoes[n - 1].userData.scale || 1), h: sh };
+  const box = isPhoto(n)
+    ? { x0: x - pair.w / 2 - 0.05, x1: x + pair.w / 2 + 0.05, y0: y - 0.06, y1: y + pair.h + 0.04, z: SHOE_Z + (pair.z || 0) }
+    : { x0: x - 0.74, x1: x + 0.74, y0: y + DETAIL_LIFT - 0.1, y1: y + DETAIL_LIFT + sh + 0.08, z: SHOE_Z };
   if (isMobile()) {
     const heading = $('.product-heading').getBoundingClientRect(), plane = $('#plane').getBoundingClientRect();
     const t = heading.bottom + 6, b = Math.max(t + 120, plane.top - 8);
     return frame(box, { l: 18, r: w - 18, t, b }, 0.12);
   }
   if (isPhoto(n)) {
-    const pw = PHOTO_LEN * (shoes[n - 1].userData.scale || 1), bw = pw, bh = sh;
-    const cx = w * 0.51, b = h * 0.82, maxW = w * 0.64, maxH = b - (head + h * 0.04);
-    const ppu = Math.min(maxW / bw, maxH / bh);
+    const bw = pair.w, bh = pair.h;
+    const cx = w * (pair.z ? 0.525 : 0.51), b = h * 0.82, maxW = w * 0.64, maxH = b - (head + h * 0.04);
+    const ppu = Math.min(maxW / bw, maxH / bh) * (pair.z ? 0.95 : 1); /* the close-up angle stands taller: keep its heel clear of the title */
     return frame({ x0: x - bw / 2, x1: x + bw / 2, y0: y, y1: y + bh, z: SHOE_Z },
       { l: cx - bw * ppu / 2, r: cx + bw * ppu / 2, t: b - bh * ppu, b }, 0.1);
   }
@@ -423,7 +472,7 @@ let revealTimer;
 function enter(n, button) {
   if (mode !== 'wall') return;
   { const { x, y } = slot(n); focus.position.set(x - 0.9, y + 2.4, 2.6); focus.target.position.set(x, y + 0.2, SHOE_Z); focus.target.updateMatrixWorld(); }
-  dimTarget = 1; dimShoe = n;
+  dimTarget = 1; dimShoe = n; swapTo(n, true);
   lastButton = button || hits[n - 1];
   wantBack = false;
   stage(n); light(n); labels.forEach(l => l.classList.remove('on'));
@@ -455,7 +504,7 @@ function leave() {
   if (mode === 'outbound') { wantBack = true; return; }
   if (mode !== 'detail') return;
   setMode('inbound');
-  clearTimeout(revealTimer); hideProduct(); back.hidden = true; dimTarget = 0;
+  clearTimeout(revealTimer); hideProduct(); swapTo(active, false); back.hidden = true; dimTarget = 0;
   turn.target = 0; turn.liftTarget = 0;
   if (isMobile()) {
     const out = { pos: pose.pos.clone().add(new THREE.Vector3(0, 0.25, 2.6)), pitch: pose.pitch };
@@ -463,6 +512,7 @@ function leave() {
   } else fly(wallPose(), 680, finishBack);
 }
 function finishBack() {
+  if (swap.n) { swap.mix = swap.target = 0; applySwap(); swap.n = null; } /* side view again on the wall */
   setMode('wall'); details.hidden = false; active = null;
   light(null); turn.value = turn.target = 0; turn.lift = turn.liftTarget = 0;
   status.textContent = 'Hover to light a shelf. Select to step closer.';
@@ -591,6 +641,12 @@ function tick(now) {
     if (s.glow > litV) { litV = s.glow; litN = s.n; }
   }
   setLedLight(litN, litV);
+  if (swap.n) {
+    if (Math.abs(swap.target - swap.mix) > 2e-3) { swap.mix += (swap.target - swap.mix) * (1 - Math.exp(-dt * 9)); moving = true; }
+    else swap.mix = swap.target;
+    applySwap();
+    if (swap.mix === 0) swap.n = null;
+  }
   if (Math.abs(dimTarget - dim) > 1e-3) { dim += (dimTarget - dim) * (1 - Math.exp(-dt * 3)); applyDim(); moving = true; }
   else if (dim !== dimTarget) { dim = dimTarget; applyDim(); }
 
