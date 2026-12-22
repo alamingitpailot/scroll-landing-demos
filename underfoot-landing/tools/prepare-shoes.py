@@ -104,7 +104,7 @@ def main() -> int:
         if img.width > WIDTH:
             img = img.resize((WIDTH, round(img.height * WIDTH / img.width)), Image.LANCZOS)
         name = f"{n:02d}.webp"
-        img.save(OUT / name, "WEBP", quality=90, method=6)
+        img.save(OUT / name, "WEBP", quality=82, method=6)
         photos.append({"id": n, "file": name})
         print(f"{path.name} -> shoes/{name} ({img.width}x{img.height})")
     (OUT / "manifest.json").write_text(json.dumps({"photos": photos}, indent=2) + "\n")

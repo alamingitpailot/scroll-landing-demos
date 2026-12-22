@@ -1,6 +1,6 @@
-/* UNDERFOOT. — a lit sneaker wall drawn live in three.js.
-   Hover a shelf to light it, select a pair and the camera walks up to it;
-   the pair turns toward you and the product panel opens beside it. */
+/* UNDERFOOT. — a lit sneaker wall drawn in three.js.
+   Hover a shelf to light it, select a pair and the camera steps up to it
+   while the product panel opens beside it. */
 import * as THREE from 'three';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
 import { SHOES, buildShoe } from './shoes.js';
@@ -34,17 +34,17 @@ scene.environmentIntensity = 0.28;
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
 
 /* ---------- layout of the wall ---------- */
-const COLS = 5, GAP_X = 1.5, ROWS = [0.64, -0.82], SHELF = { w: 1.24, d: 0.46, t: 0.034 }, SHOE_Z = 0.24;
+const COLS = 5, GAP_X = 1.5, ROWS = [0.66, -0.84], SHELF = { w: 1.24, d: 0.46, t: 0.034 }, SHOE_Z = 0.24;
 const slot = n => ({ x: ((n - 1) % COLS - 2) * GAP_X, y: ROWS[Math.floor((n - 1) / COLS)] });
 
 /* ---------- wall, floor, light ---------- */
 function plasterTexture() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
   const g = c.getContext('2d');
-  g.fillStyle = '#3d3a37'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#252427'; g.fillRect(0, 0, c.width, c.height);
   for (let i = 0; i < 2600; i++) {
     const r = 10 + Math.random() * 90;
-    g.fillStyle = Math.random() < 0.5 ? 'rgba(255,248,236,.007)' : 'rgba(0,0,0,.009)';
+    g.fillStyle = Math.random() < 0.5 ? 'rgba(255,248,236,.003)' : 'rgba(0,0,0,.004)';
     g.beginPath(); g.ellipse(Math.random() * c.width, Math.random() * c.height, r * 1.6, r, 0, 0, TAU); g.fill();
   }
   const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
@@ -54,41 +54,42 @@ function plasterTexture() {
   return t;
 }
 const plaster = plasterTexture();
-const wall = new THREE.Mesh(new THREE.PlaneGeometry(26, 14), new THREE.MeshStandardMaterial({ map: plaster, bumpMap: plaster, bumpScale: 0.35, roughness: 0.95 }));
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(26, 14), new THREE.MeshStandardMaterial({ map: plaster, bumpMap: plaster, bumpScale: 0.12, roughness: 0.95 }));
 wall.position.set(0, 0.3, 0); wall.receiveShadow = true; scene.add(wall);
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 8), new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: 0.55, metalness: 0.1 }));
-floor.rotation.x = -Math.PI / 2; floor.position.set(0, -1.72, 4); floor.receiveShadow = true; scene.add(floor);
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.3, 4); floor.receiveShadow = true; scene.add(floor);
 const skirting = new THREE.Mesh(new THREE.BoxGeometry(26, 0.06, 0.04), new THREE.MeshStandardMaterial({ color: 0x1d1c1a, roughness: 0.7 }));
-skirting.position.set(0, -1.69, 0.02); scene.add(skirting);
+skirting.position.set(0, -2.27, 0.02); scene.add(skirting);
 
-const hemi = new THREE.HemisphereLight(0xfff3e6, 0x1c1a18, 0.6);
+const hemi = new THREE.HemisphereLight(0xf4f1ee, 0x1c1a1a, 0.6);
 scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff0e0, 2.9);
+const key = new THREE.DirectionalLight(0xfff6ef, 2.9);
 key.position.set(-4.2, 3.6, 6.2); key.target.position.set(0.3, -0.2, 0);
 key.castShadow = true;
 key.shadow.mapSize.set(isMobile() ? 2048 : 4096, isMobile() ? 2048 : 4096);
 Object.assign(key.shadow.camera, { left: -5.4, right: 5.4, top: 2.8, bottom: -2.8, near: 1, far: 16 });
 key.shadow.bias = -0.0003; key.shadow.normalBias = 0.015; key.shadow.intensity = 0.62;
 scene.add(key, key.target);
-const wash = new THREE.SpotLight(0xffe6cc, 95, 0, 0.95, 1, 1.5);
+const wash = new THREE.SpotLight(0xfff1e8, 95, 0, 0.95, 1, 1.5);
 wash.position.set(-5.5, 4.4, 3.6); wash.target.position.set(-3.2, 1.6, 0);
 scene.add(wash, wash.target);
 const fill = new THREE.DirectionalLight(0xdfe6ff, 0.45);
 fill.position.set(5, 0.5, 5); scene.add(fill);
 /* In the close-up the room dims and one spot picks out the pair. */
-const focus = new THREE.SpotLight(0xfff2e4, 0, 0, 0.42, 0.9, 1.2);
+const focus = new THREE.SpotLight(0xf7f4f1, 0, 0, 0.42, 0.9, 1.2);
 scene.add(focus, focus.target);
 const ROOM = { key: 2.9, hemi: 0.6, wash: 95, fill: 0.45 };
 let dim = 0, dimTarget = 0, dimShoe = null; // dimShoe: the pair that stays bright while the room dims
 function applyDim() {
-  key.intensity = ROOM.key * (1 - 0.62 * dim); hemi.intensity = ROOM.hemi * (1 - 0.6 * dim);
-  wash.intensity = ROOM.wash * (1 - 0.8 * dim); fill.intensity = ROOM.fill * (1 + 0.6 * dim);
-  focus.intensity = 26 * dim;
+  key.intensity = ROOM.key * (1 - 0.4 * dim); hemi.intensity = ROOM.hemi * (1 - 0.3 * dim);
+  wash.intensity = ROOM.wash * (1 - 0.5 * dim); fill.intensity = ROOM.fill * (1 + 0.6 * dim);
+  shelves.forEach(applyGlow);
+  focus.intensity = 12 * dim;
   /* photos ignore scene lights, so the neighbours of the chosen pair are dimmed by hand */
   shoes.forEach((s, i) => {
     const mat = s.userData.photo && s.children[0].material;
-    if (mat) mat.color.setScalar(dimShoe && i + 1 !== dimShoe ? 1 - 0.93 * dim : 1);
+    if (mat) mat.color.setScalar(dimShoe && i + 1 !== dimShoe ? 1 - 0.55 * dim : 1);
   });
 }
 
@@ -106,6 +107,10 @@ const edgeMat = new THREE.MeshBasicMaterial({ color: 0xb7c6c1, transparent: true
 const bracketMat = new THREE.MeshStandardMaterial({ color: 0x8c8f92, metalness: 1, roughness: 0.35 });
 const LED = new THREE.Color(0xff8a2c);
 const additive = (opacity = 0) => new THREE.MeshBasicMaterial({ color: LED, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+
+const photoList = await fetch('shoes/manifest.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : {})).then(j => j.photos || []).catch(() => []);
+const photoIds = new Set(photoList.map(p => p.id));
 
 const shelves = [], shoes = [];
 const ledLight = new THREE.PointLight(0xff8a3a, 0, 2.2, 1.6);
@@ -132,8 +137,8 @@ for (const spec of SHOES) {
   }
   shelves.push({ n: spec.id, group: g, led, ledEdge, front, spill, glow: 0, target: 0 });
 
-  const shoe = buildShoe(spec);
-  shoe.scale.setScalar(1.08);
+  const shoe = photoIds.has(spec.id) ? new THREE.Group() : buildShoe(spec);
+  if (!photoIds.has(spec.id)) shoe.scale.setScalar(1.08);
   shoe.position.set(x, y, SHOE_Z);
   shoe.userData.base = shoe.position.clone();
   scene.add(shoe);
@@ -145,14 +150,14 @@ function applyGlow(s) {
   s.led.material.opacity = 0.9 * v;
   s.ledEdge.material.opacity = v;
   s.front.material.opacity = 0.8 * v;
-  s.spill.material.opacity = 0.4 * v;
+  s.spill.material.opacity = 0.4 * v * (1 - 0.8 * dim);
 }
 
 /* ---------- photographed pairs ----------
    shoes/manifest.json lists the cut-out photos (shoes/01.webp …): a side view,
    toe to the right, transparent background, cropped tight. A listed photo
    replaces that 3D pair on the shelf; the others stay 3D. */
-const PHOTO_LEN = 1.14;
+const PHOTO_LEN = 1.2;
 const contactTex = (() => {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64;
   const g = c.getContext('2d'), r = g.createRadialGradient(128, 32, 4, 128, 32, 128);
@@ -161,10 +166,13 @@ const contactTex = (() => {
   const t = new THREE.CanvasTexture(c); return t;
 })();
 async function loadPhotos() {
-  let list = [];
-  try { const r = await fetch('shoes/manifest.json', { cache: 'no-cache' }); if (r.ok) list = (await r.json()).photos || []; } catch {}
+  const list = photoList;
   const tl = new THREE.TextureLoader();
-  await Promise.all(list.map(item => new Promise(done => tl.load(`shoes/${item.file}`, tex => { usePhoto(item.id, tex, item); done(); }, undefined, () => done()))));
+  await Promise.all(list.map(item => new Promise(done => tl.load(`shoes/${item.file}`, tex => { usePhoto(item.id, tex, item); done(); }, undefined, () => {
+    const shoe = shoes[item.id - 1]; /* photo missing: fall back to the 3D pair */
+    if (shoe && !shoe.children.length) { const m = buildShoe(SHOES[item.id - 1]); shoe.add(...m.children); shoe.scale.setScalar(1.08); }
+    done();
+  }))));
 }
 function usePhoto(n, tex, item = {}) {
   const shoe = shoes[n - 1]; if (!shoe) return;
@@ -180,7 +188,7 @@ function usePhoto(n, tex, item = {}) {
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.96, 0.26), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: 0.9, depthWrite: false, color: 0x000000 }));
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.002; shoe.add(blob);
   shoe.scale.setScalar(1);
-  shoe.userData.height = h; shoe.userData.photo = true;
+  shoe.userData.height = h; shoe.userData.photo = true; shoe.userData.scale = item.scale || 1;
 }
 const isPhoto = n => !!shoes[n - 1]?.userData.photo;
 const turnTo = n => (isPhoto(n) ? 0 : DETAIL_TURN);
@@ -204,7 +212,7 @@ function wallPose() {
   const { w, h } = viewport(), head = cssVar('--header'), foot = cssVar('--footer');
   const side = w < 1100 ? 28 : 44;
   return frame({ x0: -3.72, x1: 3.72, y0: ROWS[1] - 0.12, y1: ROWS[0] + 0.66, z: SHOE_Z },
-    { l: side, r: w - side, t: head + 96, b: h - foot - 18 });
+    { l: side, r: w - side, t: head + 56, b: h - foot - 58 });
 }
 
 const DETAIL_TURN = -0.55, DETAIL_LIFT = 0.07;
@@ -216,6 +224,13 @@ function detailPose(n) {
     const heading = $('.product-heading').getBoundingClientRect(), plane = $('#plane').getBoundingClientRect();
     const t = heading.bottom + 6, b = Math.max(t + 120, plane.top - 8);
     return frame(box, { l: 18, r: w - 18, t, b }, 0.12);
+  }
+  if (isPhoto(n)) {
+    const pw = PHOTO_LEN * (shoes[n - 1].userData.scale || 1), bw = pw, bh = sh;
+    const cx = w * 0.51, b = h * 0.82, maxW = w * 0.64, maxH = b - (head + h * 0.04);
+    const ppu = Math.min(maxW / bw, maxH / bh);
+    return frame({ x0: x - bw / 2, x1: x + bw / 2, y0: y, y1: y + bh, z: SHOE_Z },
+      { l: cx - bw * ppu / 2, r: cx + bw * ppu / 2, t: b - bh * ppu, b }, 0.1);
   }
   const tablet = w <= 1100, panelW = tablet ? 250 : clamp(w * 0.24, 240, 336);
   const r = w - (tablet ? w * 0.03 : w * 0.07) - panelW - 36;
@@ -320,7 +335,11 @@ try {
   }
 } catch { bag = []; }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(bag)); } catch {} renderBag(); }
-function thumbImg(n, alt = '') { const img = new Image(); img.alt = alt; img.decoding = 'async'; if (thumbs[n]) img.src = thumbs[n].off; else img.dataset.wait = n; return img; }
+function thumbImg(n, alt = '', lit = false) {
+  const img = new Image(); img.alt = alt; img.decoding = 'async';
+  if (thumbs[n]) img.src = thumbs[n][lit ? 'on' : 'off']; else { img.dataset.wait = n; if (lit) img.dataset.lit = ''; }
+  return img;
+}
 function renderBag() {
   const count = bag.reduce((s, l) => s + l.quantity, 0);
   bagToggle.textContent = `Bag (${pad(count)})`;
@@ -400,6 +419,7 @@ canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointerc
 /* ---------- going in and coming back ---------- */
 function setMode(m) { mode = m; sceneEl.dataset.mode = m; document.body.classList.toggle('mode-detail', m === 'detail'); }
 
+let revealTimer;
 function enter(n, button) {
   if (mode !== 'wall') return;
   { const { x, y } = slot(n); focus.position.set(x - 0.9, y + 2.4, 2.6); focus.target.position.set(x, y + 0.2, SHOE_Z); focus.target.updateMatrixWorld(); }
@@ -416,16 +436,18 @@ function enter(n, button) {
     const to = detailPose(n);
     setPose({ pos: to.pos.clone().add(new THREE.Vector3(0, 0.25, 2.6)), pitch: to.pitch + 0.05 });
     turn.target = turnTo(n); turn.liftTarget = isPhoto(n) ? 0 : DETAIL_LIFT;
-    fly(to, 900, arrived);
+    fly(to, 680, arrived);
   } else {
-    fly(detailPose(n), 1500, arrived);
-    setTimeout(() => { if (mode === 'outbound') { turn.target = turnTo(n); turn.liftTarget = isPhoto(n) ? 0 : DETAIL_LIFT; } }, reduced() ? 0 : 650);
+    fly(detailPose(n), 560, arrived);
+    turn.target = turnTo(n); turn.liftTarget = isPhoto(n) ? 0 : DETAIL_LIFT;
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => { if (mode === 'outbound') reveal(); }, reduced() ? 0 : 160);
   }
 }
 function arrived() {
   setMode('detail');
   back.hidden = false;
-  if (!isMobile()) reveal();
+  if (!isMobile() && product.hidden) reveal();
   status.textContent = isPhoto(active) ? 'Press Esc to step back to the wall.' : 'Drag to turn the pair. Press Esc to step back.';
   if (wantBack) leave();
 }
@@ -433,12 +455,12 @@ function leave() {
   if (mode === 'outbound') { wantBack = true; return; }
   if (mode !== 'detail') return;
   setMode('inbound');
-  hideProduct(); back.hidden = true; dimTarget = 0;
+  clearTimeout(revealTimer); hideProduct(); back.hidden = true; dimTarget = 0;
   turn.target = 0; turn.liftTarget = 0;
   if (isMobile()) {
     const out = { pos: pose.pos.clone().add(new THREE.Vector3(0, 0.25, 2.6)), pitch: pose.pitch };
     fly(out, 600, () => { document.body.classList.remove('mobile-detail'); finishBack(); });
-  } else fly(wallPose(), 1300, finishBack);
+  } else fly(wallPose(), 680, finishBack);
 }
 function finishBack() {
   setMode('wall'); details.hidden = false; active = null;
@@ -472,8 +494,9 @@ const thumbs = {};
 function snapshot(n, lit) {
   const W = 560, H = 384, { x, y } = slot(n);
   const prevPos = camera.position.clone(), prevRot = camera.rotation.clone(), prevAspect = camera.aspect;
-  shelves.forEach(s => { s.glow = s.n === n && lit ? 1 : 0; applyGlow(s); });
-  setLedLight(lit ? n : null, lit ? 1 : 0);
+  /* only the shelf lights up in a tile: no glow on the wall, so the tiles still join */
+  shelves.forEach(s => { s.glow = s.n === n && lit ? 1 : 0; applyGlow(s); s.spill.material.opacity = 0; });
+  setLedLight(lit ? n : null, lit ? 0.3 : 0);
   camera.aspect = W / H; camera.updateProjectionMatrix();
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const bw = 1.5, d = bw / camera.aspect / 2 / tan;
@@ -484,13 +507,15 @@ function snapshot(n, lit) {
   return url;
 }
 function makeThumbs() {
+  const evenLight = [wash.intensity, hemi.intensity]; wash.intensity = 0; hemi.intensity = ROOM.hemi * 1.9;
   const size = new THREE.Vector2(); renderer.getSize(size); const pr = renderer.getPixelRatio();
   renderer.setPixelRatio(1); renderer.setSize(560, 384, false);
   renderer.shadowMap.needsUpdate = true;
   for (const s of SHOES) thumbs[s.id] = { off: snapshot(s.id, false), on: snapshot(s.id, true) };
   shelves.forEach(s => { s.glow = 0; applyGlow(s); }); setLedLight(null, 0);
+  [wash.intensity, hemi.intensity] = evenLight;
   renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
-  document.querySelectorAll('img[data-wait]').forEach(img => { img.src = thumbs[img.dataset.wait].off; img.removeAttribute('data-wait'); });
+  document.querySelectorAll('img[data-wait]').forEach(img => { img.src = thumbs[img.dataset.wait]['lit' in img.dataset ? 'on' : 'off']; img.removeAttribute('data-wait'); });
   dirty = true;
 }
 
@@ -503,8 +528,8 @@ function buildMobile() {
     card.type = 'button'; card.className = 'mobile-shoe'; card.setAttribute('aria-pressed', 'false');
     card.setAttribute('aria-label', `${p.name}, ${p.color}, ${money(p.price)}`);
     const photo = document.createElement('div'); photo.className = 'mobile-shoe-photo';
-    const off = new Image(); off.alt = ''; off.src = thumbs[p.id].off;
-    const on = new Image(); on.alt = ''; on.className = 'lit'; on.src = thumbs[p.id].on;
+    const off = thumbImg(p.id);
+    const on = thumbImg(p.id, '', true); on.className = 'lit';
     photo.append(off, on);
     const meta = document.createElement('div'); meta.className = 'mobile-shoe-meta';
     meta.append(Object.assign(document.createElement('span'), { textContent: p.name }), Object.assign(document.createElement('span'), { textContent: money(p.price) }));
@@ -541,7 +566,7 @@ mobileMQ.addEventListener('change', () => {
 /* ---------- loop ---------- */
 function setLedLight(n, v) {
   if (n) { const { x, y } = slot(n); ledLight.position.set(x, y + 0.08, SHELF.d * 0.85); }
-  ledLight.intensity = 2.4 * v;
+  ledLight.intensity = 2.4 * v * (1 - 0.6 * dim);
 }
 let last = performance.now();
 function tick(now) {
@@ -591,11 +616,14 @@ await loadPhotos();
 renderer.shadowMap.needsUpdate = true;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => {
-  makeThumbs();
+  if (isMobile()) makeThumbs();
   buildMobile();
   renderBag();
   setPose(wallPose()); placeOverlays();
   renderer.shadowMap.needsUpdate = true; dirty = true;
   requestAnimationFrame(tick);
   setTimeout(() => document.body.classList.add('ready'), 120);
+  /* the bag's thumbnails: made once the wall is up, while it is at rest */
+  const thumbsWhenIdle = () => (mode === 'wall' && !flight && dim === 0 ? makeThumbs() : setTimeout(() => requestAnimationFrame(thumbsWhenIdle), 400));
+  if (!isMobile()) setTimeout(() => requestAnimationFrame(thumbsWhenIdle), 700);
 });
