@@ -171,150 +171,133 @@ const SOCK = [[0, 0.44], [0.08, 0.48], [0.22, 0.47], [0.34, 0.45], [0.44, 0.38],
 
 export const SHOES = [
   {
-    id: 1, name: 'DRIFT 01', color: 'Ember / Amber', price: 168,
-    description: 'Layered ripples over a clear amber air sole.',
-    details: 'A tonal ripple upper, a heel pull loop and five visible air pods.',
-    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.72, n: 6, color: '#e9845c' }, grain: 'suede',
-    sole: { color: '#f4a978', heel: 0.06, toe: 0.045, pods: { color: '#ffae5e', n: 5, h: 0.065 } },
+    id: 1, name: 'KITE 01', color: 'Volt / Black', price: 158,
+    description: 'A featherweight racing flat with black speed lines.',
+    details: 'Volt engineered mesh, a black heel clip and a thin white racing sole.',
+    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.72, n: 6, color: '#18181a' }, grain: 'mesh',
+    sole: { color: '#f3f3ef', heel: 0.05, toe: 0.035 },
     paint(p) {
-      p.gradient([[0, '#e2603b'], [0.6, '#ec7a4c'], [1, '#f08e5c']]);
-      for (let k = 0; k < 7; k++) {
-        const v0 = 0.14 + k * 0.11;
-        const pts = []; for (let u = 0.02; u <= 0.98; u += 0.02) pts.push([u, v0 + Math.sin(u * 7 + k * 0.5) * 0.03 + (u > 0.75 ? (u - 0.75) * 0.25 : 0)]);
-        p.line(pts, 'rgba(120,30,10,.35)', 6, 85);
-        p.line(pts.map(([u, v]) => [u, v + 0.018]), 'rgba(255,190,150,.35)', 3, 170);
-      }
-      p.panel([[0, 0], [0.16, 0], [0.18, 0.5], [0.1, 0.8], [0, 0.8]], '#c84f2e', { raise: 1 });
-      p.eyelets(0.45, 0.71, 6, 'rgba(150,50,20,.8)');
+      p.fill('#d9ef2f');
+      for (let k = 0; k < 4; k++) p.line([[0.3 + k * 0.1, 0.06], [0.5 + k * 0.1, 0.7]], '#151517', 10, 170);
+      p.panel([[0, 0], [0.2, 0], [0.24, 0.55], [0.12, 0.82], [0, 0.84]], '#151517', { raise: 1.4 });
+      p.eyelets(0.45, 0.71, 6, 'rgba(10,10,10,.85)');
     },
   },
   {
-    id: 2, name: 'COURT 02', color: 'Navy / Cream', price: 155,
-    description: 'A high court collar, closed with a single strap.',
-    details: 'Cream leather quarters, navy overlays, a padded collar and a cupsole.',
-    top: HIGH, collar: [0.05, 0.36], lace: { from: 0.4, to: 0.72, n: 6, color: '#f1ece0' }, strap: { u: 0.33, color: '#1f2d4f' }, grain: 'leather',
-    sole: { color: '#f1ede4', heel: 0.085, toe: 0.075, flat: true, stitch: 'rgba(60,50,40,.55)' },
+    id: 2, name: 'DUNE 02', color: 'Tan / Crepe', price: 149,
+    description: 'A desert boot that learned to run.',
+    details: 'Brushed tan nubuck, a mid-cut collar and a natural crepe sole.',
+    top: MID, collar: [0.05, 0.39], lace: { from: 0.42, to: 0.7, n: 5, color: '#5b3a22' }, grain: 'suede',
+    sole: { color: '#c99a5b', heel: 0.075, toe: 0.065, flat: true, speckle: 'rgba(120,80,40,.55)' },
     paint(p) {
-      p.fill('#ebe5d6');
-      p.panel([[0.78, 0], [1, 0], [1, 0.62], [0.88, 0.6], [0.8, 0.45]], '#1f2d4f');
-      p.panel([[0.38, 1.02], [0.38, 0.78], [0.55, 0.62], [0.78, 0.7], [0.8, 1.02]], '#1f2d4f');
-      p.panel([[0, 0], [0.26, 0], [0.3, 0.35], [0.22, 0.62], [0, 0.66]], '#1f2d4f');
-      p.panel([[0, 0.8], [0.4, 0.8], [0.4, 1.02], [0, 1.02]], '#2a3a62', { sharp: true });
-      p.eyelets(0.41, 0.71, 6, 'rgba(230,225,210,.9)');
+      p.fill('#b4865a');
+      p.panel([[0.74, 0], [1, 0], [1, 0.62], [0.84, 0.6]], '#a57750', { raise: 1 });
+      p.panel([[0, 0], [0.3, 0], [0.34, 0.55], [0.18, 0.9], [0, 0.92]], '#a57750');
+      p.eyelets(0.43, 0.69, 5, 'rgba(70,45,25,.8)');
     },
   },
   {
-    id: 3, name: 'PULSE 03', color: 'Graphite / Volt', price: 182,
-    description: 'Padded pods across a graphite mesh body.',
-    details: 'Volt cushion pods, graphite mesh and a smoked air heel.',
-    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.72, n: 6, color: '#c9f040' }, grain: 'mesh',
-    sole: { color: '#eef0ea', heel: 0.075, toe: 0.05, pods: { color: '#9fb2c2', n: 3, h: 0.07, heelOnly: true } },
+    id: 3, name: 'ORBIT 03', color: 'Onyx / Silver', price: 189,
+    description: 'Silver panels orbiting an onyx runner.',
+    details: 'Onyx mesh, reflective silver overlays and an ice-blue air heel.',
+    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.72, n: 6, color: '#c9ccd1' }, grain: 'mesh', chunky: true,
+    sole: { color: '#e9ecef', heel: 0.095, toe: 0.06, waves: true, pods: { color: '#bcd7ea', n: 3, h: 0.07, heelOnly: true } },
     paint(p) {
-      p.fill('#33373b');
-      const pods = [[0.15, 0.3, 0.07], [0.27, 0.25, 0.06], [0.37, 0.4, 0.07], [0.5, 0.3, 0.07], [0.62, 0.45, 0.06], [0.73, 0.3, 0.06], [0.24, 0.55, 0.06], [0.86, 0.28, 0.05]];
-      for (const [u, v, r] of pods) {
-        const pts = []; for (let a = 0; a < TAU; a += TAU / 10) pts.push([u + Math.cos(a) * r, v + Math.sin(a) * r * 2.1]);
-        p.panel(pts, '#c7ec3a', { raise: 2.6 });
-      }
-      p.panel([[0.86, 0], [1, 0], [1, 0.4], [0.9, 0.4]], '#c7ec3a', { raise: 1.5 });
-      p.eyelets(0.45, 0.71, 6, 'rgba(10,10,10,.9)');
+      p.fill('#26272a');
+      p.panel([[0.08, 0.1], [0.4, 0.06], [0.62, 0.3], [0.4, 0.5], [0.12, 0.52]], '#c7cbd1', { raise: 1.8 });
+      p.panel([[0.6, 0.06], [0.95, 0.06], [0.98, 0.36], [0.72, 0.4]], '#aeb3ba', { raise: 1.6 });
+      p.eyelets(0.45, 0.71, 6, 'rgba(200,200,205,.9)');
     },
   },
   {
-    id: 4, name: 'MESA 04', color: 'Sage / Sand', price: 172,
-    description: 'Stacked suede layers on a sculpted base.',
-    details: 'A mid-cut collar, overlapping sage panels and twin pull tabs.',
-    top: MID, collar: [0.05, 0.39], tabs: 2, lace: { from: 0.42, to: 0.72, n: 6, color: '#efe6d2' }, grain: 'suede', chunky: true,
-    sole: { color: '#ddcfb3', heel: 0.11, toe: 0.07, waves: true },
+    id: 4, name: 'MOSS 04', color: 'Moss / Brick', price: 164,
+    description: 'A low hiker with a lugged trail sole.',
+    details: 'Moss ripstop, a leather toe bumper, brick-red laces and deep lugs.',
+    top: MID, collar: [0.05, 0.39], lace: { from: 0.42, to: 0.74, n: 7, color: '#c8402e' }, grain: 'mesh',
+    sole: { color: '#5a3e2b', heel: 0.09, toe: 0.07, lugs: true, tread: true },
     paint(p) {
-      p.fill('#d9c8a7');
-      p.panel([[0.02, 0.05], [0.3, 0.02], [0.44, 0.3], [0.3, 0.62], [0.05, 0.7]], '#8ea488', { raise: 2 });
-      p.panel([[0.4, 0.06], [0.66, 0.04], [0.74, 0.34], [0.58, 0.58], [0.42, 0.42]], '#8ea488', { raise: 2 });
-      p.panel([[0.72, 0.04], [0.98, 0.04], [0.98, 0.5], [0.82, 0.5]], '#a7b8a0', { raise: 1.4 });
-      p.panel([[0.4, 1.02], [0.4, 0.8], [0.75, 0.74], [0.76, 1.02]], '#c7b48f');
-      p.eyelets(0.43, 0.71, 6, 'rgba(70,60,40,.7)');
+      p.fill('#5d6a3f');
+      p.panel([[0.78, 0], [1, 0], [1, 0.5], [0.86, 0.42], [0.8, 0.28]], '#6b4a33', { raise: 2 });
+      p.panel([[0, 0], [0.22, 0], [0.24, 0.5], [0.12, 0.62], [0, 0.6]], '#6b4a33', { raise: 2 });
+      p.panel([[0.4, 1.02], [0.4, 0.8], [0.76, 0.78], [0.78, 1.02]], '#4c5733');
+      p.eyelets(0.43, 0.73, 7, 'rgba(200,64,46,.95)');
     },
   },
   {
-    id: 5, name: 'RIDGE 05', color: 'Rust / Charcoal', price: 159,
-    description: 'A trail build with a bumper toe and deep lugs.',
-    details: 'Rust mesh, a charcoal cage, teal laces and a lugged outsole.',
-    top: MID, collar: [0.05, 0.39], lace: { from: 0.42, to: 0.74, n: 7, color: '#2bb3a3' }, grain: 'mesh',
-    sole: { color: '#2b2b2c', heel: 0.09, toe: 0.07, lugs: true, tread: true },
+    id: 5, name: 'BLOOM 05', color: 'Blush / Chalk', price: 139,
+    description: 'Quilted blush leather on a clean cupsole.',
+    details: 'Diamond-quilted quarters, a chalk-white cupsole and tonal laces.',
+    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.73, n: 6, color: '#f3dcdc' }, grain: 'leather',
+    sole: { color: '#f5f3ee', heel: 0.075, toe: 0.07, flat: true, stitch: 'rgba(80,70,60,.45)' },
     paint(p) {
-      p.fill('#a3502f');
-      p.panel([[0.78, 0], [1, 0], [1, 0.5], [0.86, 0.42], [0.8, 0.28]], '#2a2a2b', { raise: 2 });
-      p.panel([[0, 0], [0.22, 0], [0.24, 0.5], [0.12, 0.62], [0, 0.6]], '#2a2a2b', { raise: 2 });
-      for (let k = 0; k < 5; k++) p.line([[0.28 + k * 0.09, 0.08], [0.36 + k * 0.08, 0.84]], '#2a2a2b', 14, 175);
-      p.panel([[0.4, 1.02], [0.4, 0.8], [0.76, 0.78], [0.78, 1.02]], '#2f2f30');
-      p.eyelets(0.43, 0.73, 7, 'rgba(43,179,163,.95)');
+      p.fill('#e7b3b7');
+      for (let k = -6; k < 12; k++) { p.line([[k * 0.07, 0], [k * 0.07 + 0.35, 1]], 'rgba(150,80,90,.35)', 3, 90); p.line([[k * 0.07 + 0.35, 0], [k * 0.07, 1]], 'rgba(150,80,90,.35)', 3, 90); }
+      p.panel([[0.8, 0], [1, 0], [1, 0.6], [0.86, 0.58]], '#ecc2c5');
+      p.eyelets(0.45, 0.72, 6, 'rgba(150,90,95,.6)');
     },
   },
   {
-    id: 6, name: 'TEMPO 06', color: 'Cream / Forest', price: 129,
-    description: 'A seventies runner with twin forest stripes.',
-    details: 'Cream suede, forest nylon stripes and a ridged gum sole.',
-    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.73, n: 6, color: '#f3ecdc' }, grain: 'suede',
-    sole: { color: '#b87a40', heel: 0.06, toe: 0.04, tread: true },
+    id: 6, name: 'TIDE 06', color: 'Navy / Salt', price: 98,
+    description: 'A laceless canvas slip-on for salt air.',
+    details: 'Washed navy canvas, elastic side gores and a white sole with a navy line.',
+    top: SLIP, collar: [0.05, 0.42], lace: null, grain: 'suede', slim: true,
+    sole: { color: '#f4f2ec', heel: 0.06, toe: 0.05, flat: true, stripe: '#23395d' },
     paint(p) {
-      p.fill('#ede3cd');
-      p.panel([[0.3, 0.06], [0.4, 0.06], [0.66, 0.82], [0.58, 0.84]], '#2f5d45', { sharp: true });
-      p.panel([[0.44, 0.06], [0.53, 0.06], [0.76, 0.76], [0.7, 0.78]], '#2f5d45', { sharp: true });
-      p.panel([[0.82, 0], [1, 0], [1, 0.55], [0.9, 0.52]], '#e0d2b4');
-      p.panel([[0, 0], [0.16, 0], [0.17, 0.62], [0, 0.66]], '#2f5d45');
-      p.eyelets(0.45, 0.72, 6, 'rgba(60,50,30,.7)');
+      p.fill('#26395a');
+      p.panel([[0.4, 0.62], [0.46, 0.62], [0.47, 1.02], [0.39, 1.02]], '#1b2a45', { stitch: false, raise: 1.2 });
+      p.line([[0.05, 0.85], [0.42, 0.88], [0.95, 0.6]], 'rgba(255,255,255,.25)', 2, 100);
     },
   },
   {
-    id: 7, name: 'VAULT 07', color: 'Onyx / Signal red', price: 176,
-    description: 'An oversized padded collar in black leather.',
-    details: 'A puffed high collar, a signal-red rand and a bright white sole.',
-    top: HIGH, collar: [0.05, 0.36], puffy: true, lace: { from: 0.42, to: 0.72, n: 6, color: '#202022' }, grain: 'leather',
-    sole: { color: '#f2f0ea', heel: 0.09, toe: 0.08, flat: true },
+    id: 7, name: 'EMBER 07', color: 'Onyx / Burnt orange', price: 178,
+    description: 'A black high-top with a burnt-orange zip.',
+    details: 'Onyx leather, a burnt-orange side zip and heel tab, and a bone sole.',
+    top: HIGH, collar: [0.05, 0.36], lace: { from: 0.42, to: 0.72, n: 6, color: '#1c1c1e' }, grain: 'leather', tabColor: '#d2662a',
+    sole: { color: '#ece6d8', heel: 0.085, toe: 0.075, flat: true, stripe: '#d2662a' },
     paint(p) {
-      p.fill('#1f1f21');
-      p.panel([[0, 0], [1, 0], [1, 0.13], [0, 0.13]], '#c8322f', { sharp: true, raise: 1.6 });
+      p.fill('#1e1e20');
+      p.line([[0.14, 0.95], [0.2, 0.3]], '#d2662a', 9, 170);
       p.panel([[0.36, 1.02], [0.36, 0.8], [0.6, 0.6], [0.78, 0.7], [0.8, 1.02]], '#2a2a2c');
-      p.panel([[0, 0.13], [0.3, 0.13], [0.34, 0.5], [0, 0.58]], '#28282a');
-      p.eyelets(0.43, 0.71, 6, 'rgba(160,160,160,.6)');
+      p.panel([[0.8, 0], [1, 0], [1, 0.5], [0.88, 0.48]], '#2a2a2c');
+      p.eyelets(0.43, 0.71, 6, 'rgba(210,102,42,.9)');
     },
   },
   {
-    id: 8, name: 'HALO 08', color: 'Ice / Chrome', price: 164,
-    description: 'A laceless slip-on with a chrome heel.',
-    details: 'Smooth ice-blue upper, a mirror heel cup and a clear sole.',
-    top: SLIP, collar: [0.08, 0.42], lace: null, grain: 'plain', slim: true,
-    sole: { color: '#dde9f2', heel: 0.06, toe: 0.045, clear: true },
+    id: 8, name: 'CLOUD 08', color: 'Cloud / Sky', price: 172,
+    description: 'An oversized runner on a pillow of foam.',
+    details: 'Cloud-white mesh, sky-blue overlays and an extra-thick foam sole.',
+    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.72, n: 6, color: '#f6f6f3' }, grain: 'mesh', chunky: true,
+    sole: { color: '#f4f4f1', heel: 0.13, toe: 0.085, waves: true },
     paint(p) {
-      p.gradient([[0, '#d9e6ef'], [1, '#e6eef4']]);
-      p.panel([[0, 0], [0.2, 0], [0.24, 0.45], [0.16, 0.8], [0, 0.82]], '#c8ccd2', { stitch: false });
-      p.line([[0.42, 0.9], [0.62, 0.72], [0.9, 0.62]], 'rgba(150,170,190,.5)', 3, 100);
-    },
-    metalPaint(mc, w, h) { mc.fillStyle = '#fff'; mc.beginPath(); mc.moveTo(0, h); mc.lineTo(0.2 * w, h); mc.quadraticCurveTo(0.26 * w, 0.5 * h, 0.16 * w, 0.2 * h); mc.lineTo(0, 0.18 * h); mc.closePath(); mc.fill(); },
-  },
-  {
-    id: 9, name: 'CLAY 09', color: 'Chalk / Cobalt', price: 119,
-    description: 'Clean lines, anchored by a cobalt heel.',
-    details: 'A low court shape, chalk-white leather, perforated toe and a stitched cupsole.',
-    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.73, n: 6, color: '#f6f4ee' }, grain: 'leather',
-    sole: { color: '#f4f2ec', heel: 0.075, toe: 0.07, flat: true, stitch: 'rgba(80,70,60,.45)' },
-    paint(p) {
-      p.fill('#f2efe8');
-      p.panel([[0, 0], [0.22, 0], [0.26, 0.4], [0.2, 0.82], [0, 0.84]], '#2a4fc9');
-      p.panel([[0.8, 0], [1, 0], [1, 0.6], [0.86, 0.58]], '#ebe7dd');
-      for (let u = 0.86; u < 0.98; u += 0.025) for (let v = 0.25; v < 0.5; v += 0.06) p.dot(u, v, 2.2, 'rgba(90,85,75,.45)', 70);
-      p.eyelets(0.45, 0.72, 6, 'rgba(120,110,100,.5)');
+      p.fill('#efefeb');
+      p.panel([[0.06, 0.08], [0.34, 0.06], [0.42, 0.4], [0.2, 0.6], [0.06, 0.55]], '#a3c9ea', { raise: 1.6 });
+      p.panel([[0.5, 0.06], [0.84, 0.06], [0.9, 0.3], [0.62, 0.42]], '#a3c9ea', { raise: 1.6 });
+      p.eyelets(0.45, 0.71, 6, 'rgba(120,150,180,.7)');
     },
   },
   {
-    id: 10, name: 'PRISM 10', color: 'Lilac / Peach / Mint', price: 148,
-    description: 'A knit sock on a deeply grooved base.',
-    details: 'A stretch knit collar, a lilac-to-peach fade and a sculpted mint sole.',
-    top: SOCK, collar: [0.08, 0.38], sock: true, lace: null, grain: 'knit',
-    sole: { color: '#9fe0bd', heel: 0.085, toe: 0.06, grooves: true },
+    id: 9, name: 'VELVET 09', color: 'Burgundy / Cream', price: 124,
+    description: 'Burgundy suede with twin cream stripes.',
+    details: 'Soft burgundy suede, cream leather stripes and a ridged gum sole.',
+    top: LOW, collar: [0.05, 0.4], lace: { from: 0.44, to: 0.73, n: 6, color: '#efe4cf' }, grain: 'suede',
+    sole: { color: '#b87a40', heel: 0.06, toe: 0.045, tread: true },
     paint(p) {
-      p.gradient([[0, '#a998e3'], [0.45, '#c9a6d8'], [0.8, '#f2b29a'], [1, '#f5b89c']]);
-      p.panel([[0, 0.78], [0.42, 0.78], [0.44, 1.02], [0, 1.02]], '#9787d6', { sharp: true, stitch: false, raise: 1.5 });
+      p.fill('#6e1f2e');
+      p.panel([[0.3, 0.06], [0.39, 0.06], [0.63, 0.82], [0.56, 0.84]], '#ecdfc6', { sharp: true });
+      p.panel([[0.43, 0.06], [0.51, 0.06], [0.73, 0.76], [0.67, 0.78]], '#ecdfc6', { sharp: true });
+      p.panel([[0, 0], [0.16, 0], [0.17, 0.62], [0, 0.66]], '#5a1824');
+      p.eyelets(0.45, 0.72, 6, 'rgba(240,225,200,.7)');
+    },
+  },
+  {
+    id: 10, name: 'OPAL 10', color: 'Opal / Black', price: 168,
+    description: 'An iridescent knit sock on a black base.',
+    details: 'A stretch knit that shifts teal to rose to gold, on a grooved black sole.',
+    top: SOCK, collar: [0.05, 0.38], sock: true, lace: null, grain: 'knit',
+    sole: { color: '#1f1f21', heel: 0.085, toe: 0.06, grooves: true },
+    paint(p) {
+      p.gradient([[0, '#5fb8b0'], [0.4, '#9aa6dc'], [0.7, '#e3a3b8'], [1, '#e8c27a']]);
+      p.panel([[0, 0.78], [0.42, 0.78], [0.44, 1.02], [0, 1.02]], '#232325', { sharp: true, stitch: false, raise: 1.5 });
     },
   },
 ];

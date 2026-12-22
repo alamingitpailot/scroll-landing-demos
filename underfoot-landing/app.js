@@ -80,11 +80,16 @@ fill.position.set(5, 0.5, 5); scene.add(fill);
 const focus = new THREE.SpotLight(0xfff2e4, 0, 0, 0.42, 0.9, 1.2);
 scene.add(focus, focus.target);
 const ROOM = { key: 2.9, hemi: 0.6, wash: 95, fill: 0.45 };
-let dim = 0, dimTarget = 0;
+let dim = 0, dimTarget = 0, dimShoe = null; // dimShoe: the pair that stays bright while the room dims
 function applyDim() {
   key.intensity = ROOM.key * (1 - 0.62 * dim); hemi.intensity = ROOM.hemi * (1 - 0.6 * dim);
   wash.intensity = ROOM.wash * (1 - 0.8 * dim); fill.intensity = ROOM.fill * (1 + 0.6 * dim);
   focus.intensity = 26 * dim;
+  /* photos ignore scene lights, so the neighbours of the chosen pair are dimmed by hand */
+  shoes.forEach((s, i) => {
+    const mat = s.userData.photo && s.children[0].material;
+    if (mat) mat.color.setScalar(dimShoe && i + 1 !== dimShoe ? 1 - 0.93 * dim : 1);
+  });
 }
 
 /* ---------- shelves, LEDs ---------- */
@@ -143,6 +148,43 @@ function applyGlow(s) {
   s.spill.material.opacity = 0.4 * v;
 }
 
+/* ---------- photographed pairs ----------
+   shoes/manifest.json lists the cut-out photos (shoes/01.webp …): a side view,
+   toe to the right, transparent background, cropped tight. A listed photo
+   replaces that 3D pair on the shelf; the others stay 3D. */
+const PHOTO_LEN = 1.14;
+const contactTex = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(128, 32, 4, 128, 32, 128);
+  r.addColorStop(0, 'rgba(255,255,255,.9)'); r.addColorStop(0.45, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.setTransform(1, 0, 0, 0.25, 0, 24); g.fillStyle = r; g.fillRect(0, -100, 256, 300);
+  const t = new THREE.CanvasTexture(c); return t;
+})();
+async function loadPhotos() {
+  let list = [];
+  try { const r = await fetch('shoes/manifest.json', { cache: 'no-cache' }); if (r.ok) list = (await r.json()).photos || []; } catch {}
+  const tl = new THREE.TextureLoader();
+  await Promise.all(list.map(item => new Promise(done => tl.load(`shoes/${item.file}`, tex => { usePhoto(item.id, tex, item); done(); }, undefined, () => done()))));
+}
+function usePhoto(n, tex, item = {}) {
+  const shoe = shoes[n - 1]; if (!shoe) return;
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const w = PHOTO_LEN * (item.scale || 1), h = w * tex.image.height / tex.image.width;
+  const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
+  const plane = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02, toneMapped: false }));
+  plane.castShadow = true;
+  plane.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  shoe.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
+  shoe.clear(); shoe.add(plane);
+  /* a soft contact shadow so the photo sits on the glass */
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.96, 0.26), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: 0.9, depthWrite: false, color: 0x000000 }));
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.002; shoe.add(blob);
+  shoe.scale.setScalar(1);
+  shoe.userData.height = h; shoe.userData.photo = true;
+}
+const isPhoto = n => !!shoes[n - 1]?.userData.photo;
+const turnTo = n => (isPhoto(n) ? 0 : DETAIL_TURN);
+
 /* ---------- camera framing ---------- */
 const viewport = () => ({ w: innerWidth, h: innerHeight });
 const cssVar = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
@@ -168,7 +210,7 @@ function wallPose() {
 const DETAIL_TURN = -0.55, DETAIL_LIFT = 0.07;
 function detailPose(n) {
   const { w, h } = viewport(), head = cssVar('--header'), foot = cssVar('--footer');
-  const { x, y } = slot(n), sh = (shoes[n - 1].userData.height || 0.6) * 1.08;
+  const { x, y } = slot(n), sh = (shoes[n - 1].userData.height || 0.6) * shoes[n - 1].scale.y;
   const box = { x0: x - 0.74, x1: x + 0.74, y0: y + DETAIL_LIFT - 0.1, y1: y + DETAIL_LIFT + sh + 0.08, z: SHOE_Z };
   if (isMobile()) {
     const heading = $('.product-heading').getBoundingClientRect(), plane = $('#plane').getBoundingClientRect();
@@ -344,7 +386,7 @@ function flyToBag(n) {
 /* ---------- the turning pair ---------- */
 const turn = { value: 0, target: 0, lift: 0, liftTarget: 0, drag: null };
 canvas.addEventListener('pointerdown', e => {
-  if (mode !== 'detail') return;
+  if (mode !== 'detail' || isPhoto(active)) return;
   turn.drag = { x: e.clientX, start: turn.target, id: e.pointerId };
   canvas.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
 });
@@ -361,10 +403,11 @@ function setMode(m) { mode = m; sceneEl.dataset.mode = m; document.body.classLis
 function enter(n, button) {
   if (mode !== 'wall') return;
   { const { x, y } = slot(n); focus.position.set(x - 0.9, y + 2.4, 2.6); focus.target.position.set(x, y + 0.2, SHOE_Z); focus.target.updateMatrixWorld(); }
-  dimTarget = 1;
+  dimTarget = 1; dimShoe = n;
   lastButton = button || hits[n - 1];
   wantBack = false;
   stage(n); light(n); labels.forEach(l => l.classList.remove('on'));
+  document.body.classList.toggle('photo-pair', isPhoto(n));
   setMode('outbound');
   details.hidden = true; status.textContent = '';
   if (isMobile()) {
@@ -372,18 +415,18 @@ function enter(n, button) {
     reveal(); back.hidden = false;
     const to = detailPose(n);
     setPose({ pos: to.pos.clone().add(new THREE.Vector3(0, 0.25, 2.6)), pitch: to.pitch + 0.05 });
-    turn.target = DETAIL_TURN; turn.liftTarget = DETAIL_LIFT;
+    turn.target = turnTo(n); turn.liftTarget = isPhoto(n) ? 0 : DETAIL_LIFT;
     fly(to, 900, arrived);
   } else {
     fly(detailPose(n), 1500, arrived);
-    setTimeout(() => { if (mode === 'outbound') { turn.target = DETAIL_TURN; turn.liftTarget = DETAIL_LIFT; } }, reduced() ? 0 : 650);
+    setTimeout(() => { if (mode === 'outbound') { turn.target = turnTo(n); turn.liftTarget = isPhoto(n) ? 0 : DETAIL_LIFT; } }, reduced() ? 0 : 650);
   }
 }
 function arrived() {
   setMode('detail');
   back.hidden = false;
   if (!isMobile()) reveal();
-  status.textContent = 'Drag to turn the pair. Press Esc to step back.';
+  status.textContent = isPhoto(active) ? 'Press Esc to step back to the wall.' : 'Drag to turn the pair. Press Esc to step back.';
   if (wantBack) leave();
 }
 function leave() {
@@ -411,7 +454,7 @@ $('.brand').addEventListener('click', e => { e.preventDefault(); if (mode !== 'w
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]')) return;
   if (e.key === 'Escape') leave();
-  if (mode === 'detail' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('select')) {
+  if (mode === 'detail' && !isPhoto(active) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('select')) {
     turn.target += e.key === 'ArrowLeft' ? -0.35 : 0.35;
   }
 });
@@ -531,7 +574,7 @@ function tick(now) {
     const k = 1 - Math.exp(-dt * (turn.drag ? 14 : 4.5));
     turn.value += (turn.target - turn.value) * k;
     turn.lift += (turn.liftTarget - turn.lift) * (1 - Math.exp(-dt * 4));
-    const float = mode === 'detail' && !reduced() ? Math.sin(now / 900) * 0.006 : 0;
+    const float = mode === 'detail' && !reduced() && !isPhoto(active) ? Math.sin(now / 900) * 0.006 : 0;
     shoe.rotation.y = turn.value;
     shoe.position.y = shoe.userData.base.y + turn.lift + float;
     if (Math.abs(turn.target - turn.value) > 1e-4 || Math.abs(turn.liftTarget - turn.lift) > 1e-4 || float) { moving = true; renderer.shadowMap.needsUpdate = true; }
@@ -544,6 +587,7 @@ function tick(now) {
 
 /* ---------- start ---------- */
 resize();
+await loadPhotos();
 renderer.shadowMap.needsUpdate = true;
 renderer.compile(scene, camera);
 requestAnimationFrame(() => {

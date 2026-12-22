@@ -72,6 +72,8 @@ body.ready .loader{opacity:0;visibility:hidden}
 .product-heading h1{font-family:"Archivo",Arial,sans-serif;font-size:clamp(30px,3.5vw,62px);font-weight:520;letter-spacing:-.055em;line-height:.98;margin:0 0 18px}
 .product-heading p:not(.product-kicker){font-size:12px;line-height:1.65;max-width:28ch;color:#c8c1b7;margin:0}
 .product-heading .drag-hint{margin-top:16px!important;font-size:9px!important;letter-spacing:.14em;text-transform:uppercase;color:#a99b8a!important}
+.photo-pair .drag-hint{display:none}
+body.photo-pair.mode-detail #gl{cursor:default}
 .drag-hint::before{content:"↻";margin-right:8px;color:var(--accent)}
 .product-plane{position:absolute;top:calc(var(--header) + 36px);right:7%;width:clamp(240px,24vw,336px);pointer-events:auto;color:var(--paper);text-shadow:0 1px 14px #24232155}
 .product-plane::before{content:"";position:absolute;z-index:-1;inset:-24px -25px;background:radial-gradient(ellipse at 60% 30%,#24232190,transparent 75%);filter:blur(18px);pointer-events:none}

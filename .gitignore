@@ -24,3 +24,7 @@ lavanda-landing/video-prompts*.md
 # Promo videos and social thumbnails are for uploading, not for the page.
 */video/
 */thumbnails/
+
+# UNDERFOOT.: raw AI images and the background-removal tool stay local; only shoes/*.webp go up.
+underfoot-landing/shoes-src/
+underfoot-landing/tools/.venv/
