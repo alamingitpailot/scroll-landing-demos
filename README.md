@@ -7,6 +7,7 @@ Product landing pages where scrolling drives the film, the 3D scene and the stor
 | Lavanda serum | [lavanda-landing/](lavanda-landing/) |
 | Halve sparkling watermelon | [watermelon-landing/](watermelon-landing/) |
 | Fold & Fire tacos | [taco-landing/](taco-landing/) |
+| UNDERFOOT. sneaker wall | [underfoot-landing/](underfoot-landing/) |
 
 Live: https://alamingitpailot.github.io/scroll-landing-demos/
 

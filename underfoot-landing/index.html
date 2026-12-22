@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242321">
+<title>UNDERFOOT. Sneaker wall concept store</title>
+<meta name="description" content="UNDERFOOT. is a footwear store concept: a lit wall of ten sneakers. Hover a shelf to light it, select a pair and the camera walks up to it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23242321'/%3E%3Cpath d='M7 6v13a5 5 0 0 0 10 0V6M21 26V6h7M21 15h6' fill='none' stroke='%23efa767' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#scene">Skip to the collection</a>
+
+<header class="site-header">
+  <a class="brand" href="#scene" aria-label="UNDERFOOT. Back to the wall">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4v14a6 6 0 0 0 12 0V4M19 29V4h10M19 16h8"/></svg>
+    <span>UNDERFOOT<span class="brand-dot">.</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <span class="nav-collection"><a href="#scene" id="details" aria-current="page">Collection <span class="nav-count">10</span></a><button id="back" type="button" hidden><span aria-hidden="true">←</span> Collection</button></span>
+    <button type="button" data-studio-open>Studio</button>
+  </nav>
+  <div class="header-actions"><button class="bag-toggle" id="bag-toggle" type="button" aria-controls="bag" aria-expanded="false">Bag (00)</button></div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="loader" id="loader"><span>Lighting the wall</span><i></i></div>
+
+<main class="scene" id="scene" tabindex="-1" data-mode="wall" aria-label="UNDERFOOT. sneaker collection">
+  <div class="collection-intro"><p>FOOTWEAR / DROP 01</p><h1>Every pair, under its own light.</h1></div>
+  <div class="hits" id="hits"></div>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <section class="scene-product" id="product" hidden aria-label="Product information and size selection">
+    <div class="product-heading">
+      <p class="product-kicker" id="p-kicker"></p>
+      <h1 id="p-title"></h1>
+      <p id="p-desc"></p>
+      <p class="drag-hint" aria-hidden="true">Drag to turn the pair</p>
+    </div>
+    <div class="product-plane" id="plane">
+      <p class="purchase-note">DROP 01 / FOOTWEAR</p>
+      <div class="purchase-header"><p class="product-color" id="p-color"></p><p class="product-price" id="p-price"></p></div>
+      <div class="size-field">
+        <div class="size-top"><label class="size-label" for="size">Choose your size</label><span class="size-unit">EU</span></div>
+        <div class="size-control"><select class="size-select" id="size" aria-label="Select size, EU"></select></div>
+      </div>
+      <button class="add-to-bag" id="add" type="button" disabled>
+        <span class="add-copy"><span class="add-label" id="add-label">Add to bag</span><span class="add-hint" id="add-hint">Select your size to continue</span></span>
+        <span class="add-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g class="add-arrow"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></g><path class="add-check" d="m5 12 4 4L19 6"/></svg></span>
+      </button>
+      <p class="selection-message" id="selection" role="status" aria-live="polite"></p>
+      <details class="product-more" id="more"><summary>Design details</summary><p id="p-details"></p></details>
+    </div>
+  </section>
+</main>
+
+<section class="mobile-collection" id="mobile-collection" tabindex="-1" aria-label="Collection, ten pairs">
+  <header class="mobile-collection-heading"><p>FOOTWEAR / DROP 01</p><h1>Every pair,<br>under its own light.</h1><span>Tap a pair to light its shelf.</span></header>
+  <div class="mobile-shelves" id="mobile-shelves"></div>
+</section>
+<aside class="mobile-selection" id="dock" hidden aria-label="Selected pair"><div><p id="dock-name"></p><span id="dock-meta"></span></div><button type="button" id="dock-open">View product</button></aside>
+
+<footer class="site-footer">
+  <span class="footer-edition"><span class="live-dot" aria-hidden="true"></span> DROP 01 <span class="footer-divider">/</span> 10 PAIRS</span>
+  <p id="status" role="status">Hover to light a shelf. Select to step closer.</p>
+  <button type="button" data-studio-open>About the store <span aria-hidden="true">↗</span></button>
+</footer>
+
+<dialog class="scene-bag" id="bag" aria-labelledby="bag-title">
+  <div class="bag-header"><h2 id="bag-title">YOUR BAG</h2><button class="bag-close" id="bag-close" type="button" aria-label="Close bag">×</button></div>
+  <p class="bag-empty" id="bag-empty">Your bag is empty.</p>
+  <ul class="bag-lines" id="bag-lines"></ul>
+  <p class="bag-subtotal" id="bag-subtotal" hidden></p>
+  <p class="bag-note">Concept store. These pairs are not for sale.</p>
+  <button class="bag-checkout" type="button" disabled>Checkout unavailable</button>
+</dialog>
+
+<dialog class="studio-dialog" id="studio" aria-labelledby="studio-title">
+  <button class="studio-close" type="button" aria-label="Close">Close <span aria-hidden="true">×</span></button>
+  <p class="studio-kicker">UNDERFOOT. / ABOUT THE STORE</p>
+  <h2 id="studio-title">One wall.<br>Ten pairs. One light at a time.</h2>
+  <p>A shop window you can walk into. Light a shelf, step up to the pair and turn it in your hand, then pick your size without leaving the wall.</p>
+  <div class="studio-facts"><span>01 / LIGHT A SHELF</span><span>02 / STEP CLOSER, TURN THE PAIR</span><span>03 / PICK YOUR SIZE</span></div>
+  <p class="studio-disclosure">UNDERFOOT. is a concept store. Every pair is drawn live in 3D in your browser. Names and prices are for demonstration and checkout is unavailable.</p>
+  <button class="studio-explore" type="button">Back to the wall <span aria-hidden="true">↗</span></button>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
