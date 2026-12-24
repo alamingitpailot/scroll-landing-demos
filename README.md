@@ -8,6 +8,8 @@ Product landing pages where scrolling drives the film, the 3D scene and the stor
 | Halve sparkling watermelon | [watermelon-landing/](watermelon-landing/) |
 | Fold & Fire tacos | [taco-landing/](taco-landing/) |
 | UNDERFOOT. sneaker wall | [underfoot-landing/](underfoot-landing/) |
+| Naiad Garments clothes rail | [naiad-landing/](naiad-landing/) |
+| Larkmont Residences towers | [larkmont-landing/](larkmont-landing/) |
 
 Live: https://alamingitpailot.github.io/scroll-landing-demos/
 

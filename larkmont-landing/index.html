@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larkmont Residences · Fairway Towers</title>
+<meta name="claude:search" content="A live 3D landing page for a pair of residential towers beside a golf course. Hover a floor to see its details, open a cut-away floor plan, step into the rooms as photos you can drag around, slide the time from day to night, visit the arrival court with its fountain and book a private tour. A real-estate tower explorer in the style of a luxury developer site.">
+<meta name="description" content="Two residential towers on the edge of a golf course. Choose a floor, open the plan, step inside the rooms and book a private viewing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app" class="mode-hero">
+  <canvas id="gl" aria-label="3D view of the Larkmont towers"></canvas>
+
+  <!-- room viewer (photos) -->
+  <section id="pano" class="pano" aria-hidden="true">
+    <div class="pano-stage"><div class="pano-img" id="panoImg"></div><div class="pano-img next" id="panoNext"></div></div>
+    <div class="pano-spots" id="panoSpots"></div>
+    <div class="compass" id="compass"><div class="dial"><i></i><b id="deg">170°</b></div><div class="cmeta"><span id="cdir">Facing south</span><span id="cwhere">Inside 14B</span></div></div>
+    <button class="round close" id="panoClose" aria-label="Close room view">✕</button>
+    <button class="round side prev" id="panoPrev" aria-label="Previous room">‹</button>
+    <button class="round side next" id="panoNextBtn" aria-label="Next room">›</button>
+    <div class="pano-hint" id="panoHint">Drag to look around · Scroll to zoom</div>
+    <div class="pano-title"><small id="panoKicker">14B · The Capella · Room 01</small><h2 id="panoName">Living room</h2><p id="panoSub">Corner lounge · Views over the greens</p></div>
+    <div class="pano-chips" id="panoChips"></div>
+    <button class="pill light book-open" id="panoBook">Book a viewing <span>→</span></button>
+  </section>
+
+  <!-- header -->
+  <header class="nav">
+    <div class="nav-bar">
+      <button class="tab active" data-tab="residences"><svg viewBox="0 0 60 8" aria-hidden="true"><path d="M1 7 30 1l29 6"/></svg>Residences</button>
+      <button class="tab" data-tab="penthouse"><svg viewBox="0 0 60 8" aria-hidden="true"><path d="M1 7 30 1l29 6"/></svg>Penthouse</button>
+      <a class="logo" href="#" id="logo" aria-label="Larkmont Residences, back to the towers">
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path class="arc" d="M4 22Q32 -6 60 22"/><rect x="21" y="9" width="9" height="19" rx="4.5"/><rect x="33" y="5" width="10" height="23" rx="5"/><path class="base" d="M14 28h36"/></svg>
+        <b>LARKMONT</b><small>Residences</small>
+      </a>
+      <button class="tab" data-tab="arrival"><svg viewBox="0 0 60 8" aria-hidden="true"><path d="M1 7 30 1l29 6"/></svg>Arrival</button>
+      <button class="cta book-open" id="navBook">Book<span class="long"> a viewing</span></button>
+    </div>
+  </header>
+
+  <!-- floor picker -->
+  <div class="picker" id="picker">
+    <button class="picker-btn" id="pickerBtn" aria-expanded="false"><span class="lbl">Choose a floor</span><b id="pickerVal">14B</b><i>▾</i></button>
+    <div class="picker-list glass" id="pickerList">
+      <div class="pl-head"><span>Residences</span><div class="pl-tabs"><button data-t="A">Tower A</button><button data-t="B" class="on">Tower B</button></div></div>
+      <ul id="floorRows"></ul>
+      <div class="pl-foot"><span><i class="dot av"></i>Available</span><span><i class="dot rs"></i>Reserved</span><span><i class="dot sd"></i>Sold</span></div>
+    </div>
+  </div>
+
+  <!-- hover card -->
+  <div class="fcard glass" id="fcard">
+    <small>Selected residence</small>
+    <div class="fc-id"><b id="fcId">11B</b><em id="fcName">The Hadar</em></div>
+    <p id="fcLine1">Residence · 344 m² + terrace</p>
+    <p id="fcLine2" class="mut">48 m up · 3 bed + study</p>
+    <p class="fc-st"><i class="dot av" id="fcDot"></i><span id="fcSt">Available</span> · Click to enter</p>
+  </div>
+
+  <!-- plan panel -->
+  <aside class="plan glass" id="plan">
+    <div class="pp-head"><span id="ppTower">Residence · Tower B · Level 14</span><button id="ppExit">✕ Exit</button></div>
+    <div class="pp-id"><b id="ppId">14B</b><em id="ppName">The Capella</em></div>
+    <div class="pp-stats">
+      <div><small>Interior</small><b id="ppInt">352</b><span>m²</span></div>
+      <div><small>Terrace</small><b id="ppTer">72</b><span>m²</span></div>
+      <div><small>Bedrooms</small><b id="ppBed">2</b><span id="ppBedX">+ study</span></div>
+      <div><small>Height</small><b id="ppH">55</b><span>m</span></div>
+    </div>
+    <p class="pp-step"><i class="dot av"></i>Step inside</p>
+    <ol class="pp-rooms" id="ppRooms"></ol>
+    <div class="pp-foot"><button class="round sm" id="ppPrev" aria-label="Floor below">←</button><button class="pill light book-open">Book a viewing <span>→</span></button><button class="round sm" id="ppNext" aria-label="Floor above">→</button></div>
+  </aside>
+
+  <!-- 3D labels -->
+  <div class="labels" id="labels"></div>
+
+  <!-- arrival -->
+  <div class="arrival" id="arrival">
+    <small>Arrival</small>
+    <h2><button class="round sm" id="arrBack" aria-label="Back to the towers">←</button>Arrival · Larkmont</h2>
+    <div class="arr-cards" id="arrCards"></div>
+  </div>
+
+  <!-- time of day -->
+  <div class="clock glass" id="clock">
+    <span class="bubble" id="clockBubble">4:30 PM</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    <input type="range" id="time" min="6" max="20.5" step="0.05" value="16.5" aria-label="Time of day">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  </div>
+
+  <p class="hint" id="hint"><i class="dot av"></i><span id="hintTxt">Hover a floor · Click to step inside</span></p>
+  <p class="corner">Larkmont Residences · Fairway Towers</p>
+
+  <!-- booking -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="mcard">
+      <div class="mphoto"><img src="img/rooms/ph-salon.jpg" alt="Penthouse salon with a white grand piano and curved windows over the golf course"><div class="mcap"><small>Larkmont · Fairway Towers</small><b id="mRes">PH 21 · The Meridian</b><span id="mResSub">468 m² · 140 m² terrace · 82 m up</span></div></div>
+      <form class="mform" id="mform" novalidate>
+        <button type="button" class="round x" id="mClose" aria-label="Close">✕</button>
+        <small class="kick">Private tour</small>
+        <h3>Walk through it<br><em>at your own pace.</em></h3>
+        <div class="grid2">
+          <label>Full name<input id="mName" name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input id="mEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Phone (optional)<input id="mPhone" name="phone" type="tel" autocomplete="tel" placeholder="+880 …"></label>
+          <label>Preferred date<input id="mDate" name="date" type="date" required></label>
+        </div>
+        <label>Residence<select name="res" id="mSelect"></select></label>
+        <div class="slots" role="radiogroup" aria-label="Time of visit"><button type="button" data-s="Morning">Morning</button><button type="button" data-s="Afternoon" class="on">Afternoon</button><button type="button" data-s="Sunset">Sunset</button></div>
+        <button class="pill light wide" type="submit">Request a private tour <span>→</span></button>
+        <p class="fine">A residence advisor replies within one working day. This is a demo page: nothing you type leaves your browser, and the room images are AI renders.</p>
+        <div class="done" id="mDone"><b>Thank you.</b><p id="mDoneTxt">We'll be in touch about your visit.</p><button type="button" class="pill light" id="mDoneBtn">Back to the towers</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="loader" id="loader"><div><b>LARKMONT</b><small>Building the towers</small><i><span id="loadBar"></span></i></div></div>
+</div>
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

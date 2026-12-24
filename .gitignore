@@ -28,3 +28,10 @@ lavanda-landing/video-prompts*.md
 # UNDERFOOT.: raw AI images and the background-removal tool stay local; only shoes/*.webp go up.
 underfoot-landing/shoes-src/
 underfoot-landing/tools/.venv/
+
+# Naiad Garments: raw AI garment images stay local; only cloth/*.webp go up.
+naiad-landing/cloth-src/
+naiad-landing/promo/
+
+# Larkmont: raw AI room images stay local; only the web-sized img/rooms/*.jpg go up.
+larkmont-landing/rooms-src/
